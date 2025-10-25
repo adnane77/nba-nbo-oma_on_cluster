@@ -1,0 +1,524 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>entities.msisdn_base - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Overview.html">Project Overview</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Source%20Code.html">Source Code</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Common%20Module.html">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Entities%20Module.html">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../Stages%20Module.html">Stages Module</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Extraction%20Stage.html">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <h1>Source code for entities.msisdn_base</h1><div class="highlight"><pre>
+<span></span><span class="c1">#TODO delete unwanted comments</span>
+<span class="kn">from</span> <span class="nn">pyspark.sql.types</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">data_preparation.data_source</span> <span class="kn">import</span> <span class="n">DataSourceOma</span><span class="p">,</span> <span class="n">DataSource</span>
+<span class="kn">from</span> <span class="nn">common.utils</span> <span class="kn">import</span> <span class="n">Utils</span>
+<span class="kn">from</span> <span class="nn">common.hardcoded</span> <span class="kn">import</span> <span class="n">Environment</span>
+<span class="kn">import</span> <span class="nn">datetime</span>
+<div class="viewcode-block" id="MsisdnBase"><a class="viewcode-back" href="../../Entities%20Module.html#entities.msisdn_base.MsisdnBase">[docs]</a><span class="k">class</span> <span class="nc">MsisdnBase</span><span class="p">(</span><span class="n">DataSourceOma</span><span class="p">):</span>
+
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Class representing the &#39;msisdn_base&#39; data source.</span>
+
+<span class="sd">        Attributes:</span>
+<span class="sd">           - name (str): The name of the data source.</span>
+<span class="sd">           - delimiter (str): The delimiter used in the data source.</span>
+<span class="sd">           - struct_type (dict): Dictionary containing column names and their corresponding data types.</span>
+<span class="sd">           - co_id (str): The &#39;co_id&#39; column name.</span>
+<span class="sd">           - msisdn (str): The &#39;msisdn&#39; column name.</span>
+<span class="sd">           - status_eod (str): The &#39;status_EOD&#39; column name.</span>
+<span class="sd">           - date (str): The &#39;date&#39; column name.</span>
+<span class="sd">           - msisdn_bis (str): The &#39;msisdn_bis&#39; column name.</span>
+<span class="sd">           - date_bis (str): The &#39;date_bis&#39; column name.</span>
+<span class="sd">           - activ (str): The &#39;ACTIV&#39; column name.</span>
+<span class="sd">           - resil (str): The &#39;RESIL&#39; column name.</span>
+<span class="sd">           - status_new (str): The &#39;status_new&#39; column name.</span>
+<span class="sd">           - date_activ (str): The &#39;date_ACTIV&#39; column name.</span>
+<span class="sd">           - max_date (str): The &#39;max_date&#39; column name.</span>
+<span class="sd">           - date_event (str): The &#39;date_event&#39; column name.</span>
+<span class="sd">           - susp_s01 (str): The &#39;SUSP_S01&#39; column name.</span>
+<span class="sd">           - susp_s03 (str): The &#39;SUSP_S03&#39; column name.</span>
+<span class="sd">           - rehab_s01 (str): The &#39;REHAB_S01&#39; column name.</span>
+<span class="sd">           - rehab_s03 (str): The &#39;REHAB_S03&#39; column name.</span>
+<span class="sd">           - only_resil (str): The &#39;only_RESIL&#39; column name.</span>
+<span class="sd">           - next_resil (str): The &#39;next_RESIL&#39; column name.</span>
+<span class="sd">           - prev_date (str): The &#39;prev_DATE&#39; column name.</span>
+<span class="sd">           - prev_status (str): The &#39;prev_STATUS&#39; column name.</span>
+<span class="sd">           - bill_cycle (str): The &#39;bill_cycle&#39; column name.</span>
+<span class="sd">           - acquisition_channel (str): The &#39;acquisition_channel&#39; column name.</span>
+<span class="sd">           - bill (str): The &#39;bill&#39; column name.</span>
+<span class="sd">           - tenure (str): The &#39;TENURE&#39; column name.</span>
+<span class="sd">           - activ_date (str): The &#39;ACTIV_date&#39; column name.</span>
+<span class="sd">           - start_streak (str): The &#39;start_streak&#39; column name.</span>
+<span class="sd">           - status (str): The &#39;status&#39; column name.</span>
+<span class="sd">           - streak_id (str): The &#39;streak_ID&#39; column name.</span>
+<span class="sd">           - streak_counter (str): The &#39;streak_counter&#39; column name.</span>
+<span class="sd">           - status_lag (str): The &#39;status_lag&#39; column name.</span>
+<span class="sd">           - becomes_susp_s01 (str): The &#39;BECOMES_SUSP_S01&#39; column name.</span>
+<span class="sd">           - date_lag (str): The &#39;DATE_LAG&#39; column name.</span>
+<span class="sd">           - dur_between_susp_s01 (str): The &#39;DUR_BETWEEN_SUSP_S01&#39; column name.</span>
+<span class="sd">           - status_ff (str): The &#39;status_ff&#39; column name.</span>
+<span class="sd">           - status_fb (str): The &#39;status_fb&#39; column name.</span>
+<span class="sd">           - activ_ff (str): The &#39;ACTIV_ff&#39; column name.</span>
+<span class="sd">           - activ_fb (str): The &#39;ACTIV_fb&#39; column name.</span>
+<span class="sd">           - bill_ff (str): The &#39;bill_ff&#39; column name.</span>
+<span class="sd">           - bill_fb (str): The &#39;bill_fb&#39; column name.</span>
+<span class="sd">           - co_id_ff (str): The &#39;co_id_ff&#39; column name.</span>
+<span class="sd">           - co_id_fb (str): The &#39;co_id_fb&#39; column name.</span>
+<span class="sd">           - acquisition_channel_ff (str): The &#39;acquisition_channel_ff&#39; column name.</span>
+<span class="sd">           - acquisition_channel_fb (str): The &#39;acquisition_channel_fb&#39; column name.</span>
+<span class="sd">           - is_susp_s01 (str): The &#39;IS_SUSP_S01&#39; column name.</span>
+<span class="sd">           - is_susp_s03 (str): The &#39;IS_SUSP_S03&#39; column name.</span>
+<span class="sd">           - is_susp_s03_04 (str): The &#39;IS_SUSP_S03_04&#39; column name.</span>
+<span class="sd">           - is_susp_s03_04_ff (str): The &#39;IS_SUSP_S03_04_ff&#39; column name.</span>
+<span class="sd">           - is_susp_s03_04_fb (str): The &#39;IS_SUSP_S03_04_fb&#39; column name.</span>
+<span class="sd">           - is_resil (str): The &#39;is_RESIL&#39; column name.</span>
+<span class="sd">           - is_activ (str): The &#39;is_ACTIV&#39; column name.</span>
+<span class="sd">           - is_rehab_s03 (str): The &#39;is_REHAB_S03&#39; column name.</span>
+<span class="sd">           - is_rehab_s01 (str): The &#39;is_REHAB_S01&#39; column name.</span>
+<span class="sd">           - id_susp (str): The &#39;ID_SUSP&#39; column name.</span>
+<span class="sd">           - days_since_last_susp_s01_3m (str): The &#39;DAYS_SINCE_LAST_SUSP_S01_3M&#39; column name.</span>
+<span class="sd">           - becomes_rehab_s01 (str): The &#39;BECOMES_REHAB_S01&#39; column name.</span>
+<span class="sd">           - id_rehab (str): The &#39;ID_REHAB&#39; column name.</span>
+<span class="sd">           - days_since_last_rehab_s01_3m (str): The &#39;DAYS_SINCE_LAST_REHAB_S01_3M&#39; column name.</span>
+<span class="sd">           - count_susp_s01_3m (str): The &#39;COUNT_SUSP_S01_3M&#39; column name.</span>
+<span class="sd">           - count_susp_s01_2m (str): The &#39;COUNT_SUSP_S01_2M&#39; column name.</span>
+<span class="sd">           - count_susp_s01_1m (str): The &#39;COUNT_SUSP_S01_1M&#39; column name.</span>
+<span class="sd">           - count_susp_s01_all (str): The &#39;COUNT_SUSP_S01_all&#39; column name.</span>
+<span class="sd">           - temp_is_susp_s01_d1 (str): The &#39;temp_IS_SUSP_S01_D-1&#39; column name.</span>
+<span class="sd">           - temp_cum_sum_day_susp_s01_d1 (str): The &#39;temp_CUM_SUM_DAY_SUSP_S01_D-1&#39; column name.</span>
+<span class="sd">           - temp_consec_days_susp_s01 (str): The &#39;temp_CONSEC_DAYS_SUSP_S01&#39; column name.</span>
+<span class="sd">           - index (str): The &#39;index&#39; column name.</span>
+<span class="sd">           - test_status (str): The &#39;test_status&#39; column name.</span>
+<span class="sd">           - encoded_status (list): List of encoded status names.</span>
+<span class="sd">           - dict_cols (dict): Dictionary containing column mappings.</span>
+<span class="sd">           - status_labels (list): List of status labels.</span>
+<span class="sd">           - drop_columns (list): List of columns to be dropped.</span>
+<span class="sd">           - min_date (datetime.date): Minimum date value for reference.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;msisdn_base&#39;</span>
+    <span class="n">delimiter</span> <span class="o">=</span> <span class="s1">&#39;|&#39;</span>
+    <span class="n">struct_type</span> <span class="o">=</span> <span class="p">{</span> 
+            <span class="s1">&#39;co_id&#39;</span><span class="p">:</span><span class="n">LongType</span><span class="p">(),</span>       
+            <span class="s1">&#39;msisdn&#39;</span><span class="p">:</span> <span class="n">LongType</span><span class="p">(),</span>
+            <span class="s1">&#39;bill_cycle&#39;</span><span class="p">:</span> <span class="n">LongType</span><span class="p">(),</span>
+            <span class="s1">&#39;date_event&#39;</span><span class="p">:</span> <span class="n">StringType</span><span class="p">(),</span>
+            <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="n">StringType</span><span class="p">(),</span>
+            <span class="s1">&#39;acquisition_channel&#39;</span><span class="p">:</span><span class="n">StringType</span><span class="p">()}</span>
+    <span class="n">co_id</span> <span class="o">=</span> <span class="s1">&#39;co_id&#39;</span>
+    <span class="n">msisdn</span>      <span class="o">=</span> <span class="s2">&quot;msisdn&quot;</span>
+    <span class="n">status_eod</span>  <span class="o">=</span> <span class="s2">&quot;status_EOD&quot;</span>
+    <span class="n">date</span>        <span class="o">=</span> <span class="s2">&quot;date&quot;</span>
+    <span class="n">msisdn_bis</span>  <span class="o">=</span> <span class="s2">&quot;msisdn_bis&quot;</span>
+    <span class="n">date_bis</span>    <span class="o">=</span> <span class="s2">&quot;date_bis&quot;</span>
+    <span class="n">activ</span>       <span class="o">=</span> <span class="s2">&quot;ACTIV&quot;</span>
+    <span class="n">resil</span> <span class="o">=</span> <span class="s2">&quot;RESIL&quot;</span>
+    <span class="n">status_new</span>  <span class="o">=</span> <span class="s2">&quot;status_new&quot;</span>
+    <span class="n">date_activ</span>  <span class="o">=</span> <span class="s2">&quot;date_ACTIV&quot;</span>
+    <span class="n">max_date</span>    <span class="o">=</span> <span class="s2">&quot;max_date&quot;</span>
+    <span class="n">date_event</span>  <span class="o">=</span> <span class="s1">&#39;date_event&#39;</span>
+    <span class="n">susp_s01</span>    <span class="o">=</span> <span class="s1">&#39;SUSP_S01&#39;</span>
+    <span class="n">susp_s03</span>    <span class="o">=</span> <span class="s1">&#39;SUSP_S03&#39;</span>
+    <span class="n">rehab_s01</span>   <span class="o">=</span> <span class="s1">&#39;REHAB_S01&#39;</span>
+    <span class="n">rehab_s03</span>   <span class="o">=</span> <span class="s1">&#39;REHAB_S03&#39;</span>
+    <span class="n">only_resil</span>  <span class="o">=</span> <span class="s1">&#39;only_RESIL&#39;</span>
+    <span class="n">next_resil</span>  <span class="o">=</span> <span class="s1">&#39;next_RESIL&#39;</span>
+    <span class="n">prev_date</span>   <span class="o">=</span> <span class="s2">&quot;prev_DATE&quot;</span>
+    <span class="n">prev_status</span> <span class="o">=</span> <span class="s1">&#39;prev_STATUS&#39;</span>
+    <span class="n">bill_cycle</span>  <span class="o">=</span> <span class="s2">&quot;bill_cycle&quot;</span>
+    <span class="n">acquisition_channel</span> <span class="o">=</span> <span class="s1">&#39;acquisition_channel&#39;</span>
+    <span class="n">bill</span>        <span class="o">=</span> <span class="s2">&quot;bill&quot;</span>
+    <span class="n">tenure</span>      <span class="o">=</span> <span class="s2">&quot;TENURE&quot;</span>
+    <span class="n">activ_date</span>  <span class="o">=</span> <span class="s1">&#39;ACTIV_date&#39;</span>
+    <span class="n">start_streak</span> <span class="o">=</span> <span class="s2">&quot;start_streak&quot;</span>
+    <span class="n">status</span>    <span class="o">=</span> <span class="s2">&quot;status&quot;</span>
+    <span class="n">streak_id</span> <span class="o">=</span> <span class="s2">&quot;streak_ID&quot;</span>
+    <span class="n">streak_counter</span> <span class="o">=</span> <span class="s2">&quot;streak_counter&quot;</span>
+    <span class="n">status_lag</span> <span class="o">=</span> <span class="s2">&quot;status_lag&quot;</span>
+    <span class="n">becomes_susp_s01</span> <span class="o">=</span> <span class="s2">&quot;BECOMES_SUSP_S01&quot;</span>
+    <span class="n">date_lag</span> <span class="o">=</span> <span class="s2">&quot;DATE_LAG&quot;</span>
+    <span class="n">dur_between_susp_s01</span> <span class="o">=</span> <span class="s2">&quot;DUR_BETWEEN_SUSP_S01&quot;</span>
+    <span class="n">status_ff</span> <span class="o">=</span> <span class="s1">&#39;status_ff&#39;</span>
+    <span class="n">status_fb</span> <span class="o">=</span> <span class="s2">&quot;status_fb&quot;</span>
+    <span class="n">activ_ff</span>  <span class="o">=</span> <span class="s1">&#39;ACTIV_ff&#39;</span>
+    <span class="n">activ_fb</span> <span class="o">=</span> <span class="s1">&#39;ACTIV_fb&#39;</span>
+    <span class="n">bill_ff</span> <span class="o">=</span> <span class="s1">&#39;bill_ff&#39;</span>
+    <span class="n">bill_fb</span> <span class="o">=</span> <span class="s1">&#39;bill_fb&#39;</span>
+    <span class="n">co_id_ff</span> <span class="o">=</span> <span class="s1">&#39;co_id_ff&#39;</span>
+    <span class="n">co_id_fb</span> <span class="o">=</span> <span class="s1">&#39;co_id_fb&#39;</span>
+    <span class="n">acquisition_channel_ff</span> <span class="o">=</span> <span class="s1">&#39;acquisition_channel_ff&#39;</span>
+    <span class="n">acquisition_channel_fb</span> <span class="o">=</span> <span class="s1">&#39;acquisition_channel_fb&#39;</span>
+    <span class="n">is_susp_s01</span> <span class="o">=</span> <span class="s2">&quot;IS_SUSP_S01&quot;</span>
+    <span class="n">is_susp_s03</span> <span class="o">=</span> <span class="s2">&quot;IS_SUSP_S03&quot;</span>
+    <span class="n">is_susp_s03_04</span> <span class="o">=</span> <span class="s2">&quot;IS_SUSP_S03_04&quot;</span>
+    <span class="n">is_susp_s03_04_ff</span> <span class="o">=</span> <span class="s2">&quot;IS_SUSP_S03_04_ff&quot;</span>
+    <span class="n">is_susp_s03_04_fb</span> <span class="o">=</span> <span class="s2">&quot;IS_SUSP_S03_04_fb&quot;</span>
+    <span class="n">is_resil</span> <span class="o">=</span> <span class="s2">&quot;is_RESIL&quot;</span>
+    <span class="n">is_activ</span> <span class="o">=</span> <span class="s2">&quot;is_ACTIV&quot;</span>
+    <span class="n">is_rehab_s03</span> <span class="o">=</span> <span class="s2">&quot;is_REHAB_S03&quot;</span>
+    <span class="n">is_rehab_s01</span> <span class="o">=</span> <span class="s2">&quot;is_REHAB_S01&quot;</span>
+    <span class="n">id_susp</span> <span class="o">=</span> <span class="s2">&quot;ID_SUSP&quot;</span>
+    <span class="n">days_since_last_susp_s01_3m</span> <span class="o">=</span> <span class="s2">&quot;DAYS_SINCE_LAST_SUSP_S01_3M&quot;</span>
+    <span class="n">becomes_rehab_s01</span> <span class="o">=</span> <span class="s2">&quot;BECOMES_REHAB_S01&quot;</span>
+    <span class="n">id_rehab</span> <span class="o">=</span> <span class="s2">&quot;ID_REHAB&quot;</span>
+    <span class="n">days_since_last_rehab_s01_3m</span> <span class="o">=</span> <span class="s2">&quot;DAYS_SINCE_LAST_REHAB_S01_3M&quot;</span>
+    <span class="n">count_susp_s01_3m</span> <span class="o">=</span> <span class="s2">&quot;COUNT_SUSP_S01_3M&quot;</span>
+    <span class="n">count_susp_s01_2m</span> <span class="o">=</span> <span class="s2">&quot;COUNT_SUSP_S01_2M&quot;</span>
+    <span class="n">count_susp_s01_1m</span> <span class="o">=</span> <span class="s2">&quot;COUNT_SUSP_S01_1M&quot;</span>
+    <span class="n">count_susp_s01_all</span> <span class="o">=</span> <span class="s2">&quot;COUNT_SUSP_S01_all&quot;</span>
+    <span class="n">temp_is_susp_s01_d1</span> <span class="o">=</span> <span class="s2">&quot;temp_IS_SUSP_S01_D-1&quot;</span>
+    <span class="n">temp_cum_sum_day_susp_s01_d1</span> <span class="o">=</span> <span class="s2">&quot;temp_CUM_SUM_DAY_SUSP_S01_D-1&quot;</span>
+    <span class="n">temp_consec_days_susp_s01</span> <span class="o">=</span> <span class="s2">&quot;temp_CONSEC_DAYS_SUSP_S01&quot;</span>
+    <span class="n">index</span> <span class="o">=</span><span class="s2">&quot;index&quot;</span>
+    <span class="n">test_status</span> <span class="o">=</span> <span class="s1">&#39;test_status&#39;</span>
+    <span class="n">encoded_status</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;S03_01&#39;</span><span class="p">,</span><span class="s1">&#39;S03_05&#39;</span><span class="p">,</span><span class="s1">&#39;S01_07&#39;</span><span class="p">,</span><span class="s1">&#39;S03_06&#39;</span><span class="p">,</span><span class="s1">&#39;S03_03&#39;</span><span class="p">,</span><span class="s1">&#39;S03_00&#39;</span><span class="p">,</span><span class="s1">&#39;S03_02&#39;</span><span class="p">,</span><span class="s1">&#39;S01_14&#39;</span><span class="p">,</span><span class="s1">&#39;S01_09&#39;</span><span class="p">,</span><span class="s1">&#39;S01_02&#39;</span><span class="p">,</span><span class="s1">&#39;S01_04&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;S01_03&#39;</span><span class="p">,</span><span class="s1">&#39;S03_07&#39;</span><span class="p">,</span><span class="s1">&#39;S03_15&#39;</span><span class="p">,</span><span class="s1">&#39;S01_01&#39;</span><span class="p">,</span><span class="s1">&#39;S03_04&#39;</span><span class="p">,</span><span class="s1">&#39;S01_05&#39;</span><span class="p">,</span><span class="s1">&#39;S03_EE&#39;</span><span class="p">,</span><span class="s1">&#39;S01_00&#39;</span><span class="p">]</span>
+
+    <span class="n">dict_cols</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;msisdn&quot;</span> <span class="p">:</span> <span class="s2">&quot;msisdn&quot;</span> <span class="p">,</span> <span class="s2">&quot;status_EOD&quot;</span> <span class="p">:</span> <span class="s2">&quot;status_EOD&quot;</span> <span class="p">,</span> <span class="s2">&quot;date&quot;</span> <span class="p">:</span> <span class="s2">&quot;date&quot;</span> <span class="p">,</span> <span class="s2">&quot;msisdn_bis&quot;</span> <span class="p">:</span> <span class="s2">&quot;msisdn_bis&quot;</span><span class="p">}</span>
+    <span class="n">status_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;is_ACTIV&#39;</span><span class="p">,</span> <span class="s1">&#39;is_SUSP_S01&#39;</span><span class="p">,</span> <span class="s1">&#39;is_REHAB_S01&#39;</span><span class="p">,</span> <span class="s1">&#39;is_SUSP_S03&#39;</span><span class="p">,</span> <span class="s1">&#39;is_REHAB_S03&#39;</span><span class="p">,</span> <span class="s1">&#39;is_RESIL&#39;</span><span class="p">]</span>
+    <span class="n">drop_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;start_streak&#39;</span><span class="p">,</span> <span class="s1">&#39;streak_ID&#39;</span><span class="p">,</span> <span class="s1">&#39;status_lag&#39;</span><span class="p">,</span> <span class="s1">&#39;BECOMES_SUSP_S01&#39;</span><span class="p">,</span><span class="s1">&#39;BECOMES_REHAB_S01&#39;</span><span class="p">,</span><span class="s1">&#39;ID_SUSP&#39;</span><span class="p">,</span><span class="s1">&#39;ID_REHAB&#39;</span><span class="p">,</span><span class="s1">&#39;IS_SUSP_S01_3M&#39;</span><span class="p">,</span><span class="s1">&#39;IS_SUSP_S01_2M&#39;</span><span class="p">,</span><span class="s1">&#39;IS_SUSP_S01_1M&#39;</span><span class="p">]</span>
+    <span class="c1"># min_date = datetime.date(2022,)</span>
+    
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">old</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Constructor method initializing the &#39;MsisdnBase&#39; class.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - old (bool, optional): If True, the &#39;co_id&#39; column will be removed from the struct_type. Defaults to False.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">old</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">struct_type</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">co_id</span><span class="p">)</span>
+
+<div class="viewcode-block" id="MsisdnBase.get_table_schema"><a class="viewcode-back" href="../../Entities%20Module.html#entities.msisdn_base.MsisdnBase.get_table_schema">[docs]</a>    <span class="k">def</span> <span class="nf">get_table_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">struct_type</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Retrieves the table schema as a StructType list of columns using struct_type information.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - struct_type (dict): Dictionary containing column names and their corresponding data types.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">           - StructType: The schema of the table.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># Added to resolve co_id column not inside of any data source before this date</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">&lt;</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">10</span><span class="p">):</span>
+            <span class="n">struct_type</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">co_id</span><span class="p">)</span>
+
+        <span class="n">table_schema</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">StructField</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span> <span class="k">for</span> <span class="n">keys</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">struct_type</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="p">)</span>
+        <span class="k">return</span> <span class="n">table_schema</span></div>
+
+<div class="viewcode-block" id="MsisdnBase.load_raw_data"><a class="viewcode-back" href="../../Entities%20Module.html#entities.msisdn_base.MsisdnBase.load_raw_data">[docs]</a>    <span class="k">def</span> <span class="nf">load_raw_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">co_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Loads raw data from the &#39;msisdn_base&#39; data source.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - co_id (int, optional): The company ID. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">           - DataFrame: The DataFrame containing the raw data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO add encoding latin1 for base only</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">load_raw_data</span><span class="p">(</span><span class="n">co_id</span><span class="o">=</span><span class="n">co_id</span><span class="p">)</span>
+        <span class="c1"># df = Utils.update_types_msisdn_base(df, MSISDN_base.dtypes)</span>
+        <span class="c1"># df = df.select([self.msisdn, self.bill_cycle, self.status, self.date_event, self.acquisition_channel])</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">date_format</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">new_dt_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">,</span> <span class="n">dt_col</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">date_event</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;dd/MM/yyyy HH:mm:ss&quot;</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">concise_status_names</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">status_col</span><span class="o">=</span><span class="s1">&#39;status&#39;</span><span class="p">,</span> <span class="n">new_status_col</span><span class="o">=</span><span class="s1">&#39;status_new&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">df</span></div>
+
+<div class="viewcode-block" id="MsisdnBase.load_history_raw_data"><a class="viewcode-back" href="../../Entities%20Module.html#entities.msisdn_base.MsisdnBase.load_history_raw_data">[docs]</a>    <span class="k">def</span> <span class="nf">load_history_raw_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">list_extraction_dates</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Loads raw data from the &#39;msisdn_base&#39; data source for historical data.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - list_extraction_dates (list, optional): List of extraction dates. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">           - DataFrame: The DataFrame containing the historical raw data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># retrieve all extraction date of entity concerned</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">list_extraction_dates</span><span class="p">:</span>
+            <span class="n">list_extraction_dates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_extraction_dates</span><span class="p">()</span>
+
+        <span class="c1"># get most recent extraction</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">list_extraction_dates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span> <span class="n">list_extraction_dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">df_history</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_raw_data</span><span class="p">()</span>
+
+        <span class="k">return</span> <span class="n">df_history</span></div>
+
+<div class="viewcode-block" id="MsisdnBase.save_parquet"><a class="viewcode-back" href="../../Entities%20Module.html#entities.msisdn_base.MsisdnBase.save_parquet">[docs]</a>    <span class="k">def</span> <span class="nf">save_parquet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">stage</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Saves the DataFrame as a parquet file.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - df (DataFrame): The DataFrame to be saved.</span>
+<span class="sd">           - stage (str): The stage where the parquet file will be saved.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">           - None</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">save_init</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">stage</span><span class="p">,</span> <span class="n">date_column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">)</span></div></div>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/js/hoverxref.js"></script>
+    <script src="../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

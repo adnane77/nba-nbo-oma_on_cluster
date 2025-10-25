@@ -1,0 +1,1199 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Feature Engineering Stage" href="Feature%20Engineering%20Stage.html" /><link rel="prev" title="Preprocessing Stage" href="Preprocessing%20Stage.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>Feature Extraction Stage - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="Project%20Overview.html">Project Overview</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="Source%20Code.html">Source Code</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Common%20Module.html">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Entities%20Module.html">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="Stages%20Module.html">Stages Module</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="feature-extraction-stage">
+<h1>Feature Extraction Stage<a class="headerlink" href="#feature-extraction-stage" title="Permalink to this heading">#</a></h1>
+<section id="adm-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">adm_feature_extraction.py</span></code><a class="headerlink" href="#adm-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.adm_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">AdmFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.adm.Adm</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/adm_feature_extraction.html#AdmFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing a feature extraction stage for a specific entity ‘Adm’ in a data processing pipeline.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>entity (Adm, optional): An instance of the ‘Adm’ entity class to be used for feature extraction.</dt><dd><p>Defaults to an instance of the Adm class.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, entity=Adm()): Constructor method to initialize the AdmFeatureExtraction instance.</p></li>
+<li><p>get_upgrade_downgrade_features(self, df): Method to calculate upgrade and downgrade features for the DataFrame.</p></li>
+<li><p>execute(self, df=None): Method to execute the feature extraction logic on a DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Example:</dt><dd><p># Create an instance of AdmFeatureExtraction
+adm_extractor = AdmFeatureExtraction()
+# Execute feature extraction on a DataFrame
+extracted_df = adm_extractor.execute(input_df)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction.get_upgrade_downgrade_features">
+<span class="sig-name descname"><span class="pre">get_upgrade_downgrade_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/adm_feature_extraction.html#AdmFeatureExtraction.get_upgrade_downgrade_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction.get_upgrade_downgrade_features" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to calculate upgrade and downgrade features for the DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame on which the features are to be calculated.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with calculated upgrade and downgrade features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/adm_feature_extraction.html#AdmFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.adm_feature_extraction.AdmFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to execute the feature extraction logic on a DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame, optional): The input DataFrame to be processed. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The output DataFrame after executing the feature extraction logic.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="msisdn-base-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">msisdn_base_feature_extraction.py</span></code><a class="headerlink" href="#msisdn-base-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.msisdn_base_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">MsisdnBaseFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.msisdn_base.MsisdnBase</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/msisdn_base_feature_extraction.html#MsisdnBaseFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Subclass for feature extraction specific to MsisdnBase entity.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>entity (MsisdnBase, optional): An instance of the MsisdnBase class. Defaults to MsisdnBase().</p></li>
+</ul>
+</dd>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>entity (MsisdnBase): An instance of the MsisdnBase class.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_msisdn_features">
+<span class="sig-name descname"><span class="pre">create_msisdn_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msisdn_3M</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/msisdn_base_feature_extraction.html#MsisdnBaseFeatureExtraction.create_msisdn_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_msisdn_features" title="Permalink to this definition">#</a></dt>
+<dd><p>Create additional features related to MSISDN data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>msisdn_3M (WindowSpec): A window specification for a 3-month period.</p></li>
+<li><p>w (WindowSpec): A window specification for ordering by MSISDN and date.</p></li>
+<li><p>w1 (WindowSpec): A window specification for a 3-month period starting from suspensions.</p></li>
+<li><p>w2 (WindowSpec): A window specification for a 3-month period starting from rehabilitations.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with the newly created features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_temporary_streaks">
+<span class="sig-name descname"><span class="pre">create_temporary_streaks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">w3</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/msisdn_base_feature_extraction.html#MsisdnBaseFeatureExtraction.create_temporary_streaks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_temporary_streaks" title="Permalink to this definition">#</a></dt>
+<dd><p>Create temporary streak-related features.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>w (WindowSpec): A window specification for ordering by MSISDN and date.</p></li>
+<li><p>w3 (WindowSpec): A window specification for ordering by MSISDN and temporary cumulative sum.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with temporary streak-related features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_features_count_consec">
+<span class="sig-name descname"><span class="pre">create_features_count_consec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streak_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minus_windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/msisdn_base_feature_extraction.html#MsisdnBaseFeatureExtraction.create_features_count_consec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.create_features_count_consec" title="Permalink to this definition">#</a></dt>
+<dd><p>Create features based on consecutive counts.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>main_col (str): The main column for which to calculate consecutive counts.</p></li>
+<li><p>streak_col (Column): The column containing streak information.</p></li>
+<li><p>minus_windows (dict): A dictionary of window specifications for consecutive count calculations.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with features based on consecutive counts.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/msisdn_base_feature_extraction.html#MsisdnBaseFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.msisdn_base_feature_extraction.MsisdnBaseFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the feature extraction process for MsisdnBase data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="complaints-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">complaints_feature_extraction.py</span></code><a class="headerlink" href="#complaints-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.complaints_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">ComplaintsFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.complaints.Complaints</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing a feature extraction stage for a specific entity ‘Complaints’ in a data processing pipeline.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>entity (Complaints, optional): An instance of the ‘Complaints’ entity class to be used for feature extraction.</dt><dd><p>Defaults to an instance of the Complaints class.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, entity=Complaints()): Constructor method to initialize the ComplaintsFeatureExtraction instance.</p></li>
+<li><p>classify_reason(reason): Static method to classify reasons based on keywords.</p></li>
+<li><p>classify_subject(subject): Static method to classify subjects based on keywords.</p></li>
+<li><p>case_duration(open_date, close_date): Static method to calculate the case duration.</p></li>
+<li><p>is_resolved(self, df): Method to mark complaints as resolved or not.</p></li>
+<li><p>encode_col(self, df, encode_cols): Method to one-hot encode categorical columns.</p></li>
+<li><p>get_dummies(self, df): Method to create dummy features for categorical columns.</p></li>
+<li><p>execute(self, df): Method to execute the feature extraction logic on a DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Example:</dt><dd><p># Create an instance of ComplaintsFeatureExtraction
+complaints_extractor = ComplaintsFeatureExtraction()
+# Execute feature extraction on a DataFrame
+extracted_df = complaints_extractor.execute(input_df)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.classify_reason">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">classify_reason</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">reason</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.classify_reason"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.classify_reason" title="Permalink to this definition">#</a></dt>
+<dd><p>Static method to classify reasons based on keywords.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>reason (str): The reason string to be classified.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>str: The category/class of the reason.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.classify_subject">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">classify_subject</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">subject</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.classify_subject"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.classify_subject" title="Permalink to this definition">#</a></dt>
+<dd><p>Static method to classify subjects based on keywords.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>subject (str): The subject string to be classified.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>str: The category/class of the subject.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.case_duration">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">case_duration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">open_date</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">close_date</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.case_duration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.case_duration" title="Permalink to this definition">#</a></dt>
+<dd><p>Static method to calculate the case duration.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>open_date (datetime.date): The open date of the complaint.</p></li>
+<li><p>close_date (datetime.date): The close date of the complaint.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>int: The duration of the complaint in days.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.is_resolved">
+<span class="sig-name descname"><span class="pre">is_resolved</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.is_resolved"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.is_resolved" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to mark complaints as resolved or not.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame containing the complaints data.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with the ‘resolved’ column added indicating if a complaint is resolved or not.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.encode_col">
+<span class="sig-name descname"><span class="pre">encode_col</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encode_cols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.encode_col"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.encode_col" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to one-hot encode categorical columns.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame to be encoded.</p></li>
+<li><p>encode_cols (list): A list of column names to be one-hot encoded.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with one-hot encoded columns.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.get_dummies">
+<span class="sig-name descname"><span class="pre">get_dummies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.get_dummies"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.get_dummies" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to create dummy features for categorical columns.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame to be processed.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with dummy features created for categorical columns.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/complaints_feature_extraction.html#ComplaintsFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.complaints_feature_extraction.ComplaintsFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to execute the feature extraction logic on a DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame to be processed.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The output DataFrame after executing the feature extraction logic.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="main-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">main_feature_extraction.py</span></code><a class="headerlink" href="#main-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.main_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">FeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Abstract class representing a feature extraction stage in a data processing pipeline.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>entity (object, optional): An instance of an entity class associated with the feature extraction stage.</dt><dd><p>Defaults to None.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, entity=None): Constructor method to initialize the FeatureExtraction instance.</p></li>
+<li><p>sum_nan(self, col1, col2): Method to sum two columns while handling NaN values.</p></li>
+<li><p>calc_sum(self, col, window=None, no_action=False): Method to calculate the sum of a column, optionally over a window.</p></li>
+<li><p>no_action(self, df, col, col_new, threshold=None, only_null=False): Method to determine if an action should be taken based on a column’s value.</p></li>
+<li><p>is_action(self, df, col, col_new): Method to determine if an action is present based on a column’s value.</p></li>
+<li><p>difference(self, col1, col2): Method to calculate the difference between two columns.</p></li>
+<li><p>change(self, col1, col2): Method to calculate the percentage change between two columns.</p></li>
+<li><p>evol(self, df, windows, main_col, prefix, ef=’’): Method to calculate the evolution of a column over different windows.</p></li>
+<li><p>in_vs_out(self, df, main_col, windows): Method to compare the average of a column inside and outside different windows.</p></li>
+<li><p>create_features_count(self, main_col, df, windows, ftype=None, count_col=None, only_sum=False, calc_evol=True, no_action=False): Method to create count-based features for a column.</p></li>
+<li><p>identify_streaks(self, df, col_MSISDN, col_DATE, no_action_col): Method to identify streaks in a column based on no-action values.</p></li>
+<li><p>create_features_sum(self, main_col, df, windows): Method to create sum-based features for a column.</p></li>
+<li><p>create_features_count_consec(self, df, main_col, streak_col, minus_windows): Method to create consecutive count-based features for a column.</p></li>
+<li><p>drop_temp_cols(self, df): Method to drop temporary columns from the DataFrame.</p></li>
+<li><p>execute(self, df): Abstract method to be implemented by subclasses for executing the feature extraction logic.</p></li>
+</ul>
+</dd>
+<dt>Example:</dt><dd><p># Create an instance of a FeatureExtraction subclass
+feature_extractor = MyFeatureExtraction()
+# Execute feature extraction on a DataFrame
+extracted_df = feature_extractor.execute(input_df)</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.sum_nan">
+<span class="sig-name descname"><span class="pre">sum_nan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.sum_nan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.sum_nan" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate the sum of two columns while handling null values.</p>
+<p>This method returns a PySpark Column expression that computes the sum of two columns, ‘col1’ and ‘col2’.
+If ‘col1’ is null and ‘col2’ is not null, it returns the value of ‘col2’.
+If ‘col2’ is null and ‘col1’ is not null, it returns the value of ‘col1’.
+Otherwise, it calculates the sum of ‘col1’ and ‘col2’.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>col1 (Column): The first column to be summed.</p></li>
+<li><p>col2 (Column): The second column to be summed.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>Column: A PySpark Column expression representing the sum of ‘col1’ and ‘col2’ while handling null values.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.calc_sum">
+<span class="sig-name descname"><span class="pre">calc_sum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.calc_sum"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.calc_sum" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate the sum of one or multiple columns with optional window-based aggregation.</p>
+<p>This method returns a PySpark Column expression that computes the sum of one or multiple columns specified
+in the ‘col’ argument. If ‘no_action’ is False (default), the sum is calculated using the <cite>F.coalesce</cite> function
+to handle null values and the result is a single value representing the sum of all non-null values in the columns.
+If ‘no_action’ is True, the sum is calculated without handling null values, and the result is a PySpark Column
+expression for each individual column.</p>
+<p>If ‘window’ is provided, the sum can be aggregated using a window function over a specified window.</p>
+<dl>
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>col (str or list): The name of the column or a list of column names to calculate the sum.</p></li>
+<li><dl class="simple">
+<dt>window (WindowSpec, optional): A PySpark WindowSpec object representing the window for aggregation.</dt><dd><p>Defaults to None, which means no window-based aggregation.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>no_action (bool, optional): If True, calculate the sum without handling null values.</dt><dd><p>If False (default), handle null values using the <cite>F.coalesce</cite> function.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>Column or list of Columns: The sum of the specified column(s) or a list of PySpark Column expressions,</p></li>
+</ul>
+<p>one for each individual column, if ‘no_action’ is True.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.no_action">
+<span class="sig-name descname"><span class="pre">no_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">only_null</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.no_action"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.no_action" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate a no-action indicator for a column in the DataFrame.</p>
+<p>The no-action indicator is a binary column that identifies whether a certain condition is met or not in a given column.
+The condition is specified by the ‘threshold’ parameter, and the threshold value determines whether a value in the column
+is considered as ‘no-action’ (0) or ‘action’ (1).</p>
+<p>If the ‘threshold’ parameter is not provided, the method will use the default threshold of 0, meaning that any non-zero
+value in the column will be considered as an ‘action’ (1) and a zero or null value will be considered as ‘no-action’ (0).</p>
+<p>If ‘only_null’ is True, the method will only consider null values in the column as ‘no-action’ (0), regardless of the
+‘threshold’ value. If ‘only_null’ is False (default), the method will use the specified ‘threshold’ to determine
+whether a value is an ‘action’ (1) or ‘no-action’ (0).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input PySpark DataFrame.</p></li>
+<li><p>col (str): The name of the column for which to calculate the no-action indicator.</p></li>
+<li><p>col_new (str): The name of the new column to be added to the DataFrame to store the no-action indicator.</p></li>
+<li><dl class="simple">
+<dt>threshold (float, optional): The threshold value to determine whether a value is an ‘action’ (1) or ‘no-action’ (0).</dt><dd><p>If not provided, the default threshold of 0 will be used.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>only_null (bool, optional): If True, consider only null values in the column as ‘no-action’ (0).</dt><dd><p>If False (default), use the specified ‘threshold’ to determine ‘action’ or ‘no-action’.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The input DataFrame with the new ‘col_new’ column added, containing the no-action indicator.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.is_action">
+<span class="sig-name descname"><span class="pre">is_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_new</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.is_action"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.is_action" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate an action indicator for a column in the DataFrame.</p>
+<p>The action indicator is a binary column that identifies whether a value is an ‘action’ (1) or ‘no-action’ (0) in the given column.
+A non-null value in the column will be considered an ‘action’ (1), and a null value will be considered ‘no-action’ (0).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input PySpark DataFrame.</p></li>
+<li><p>col (str): The name of the column for which to calculate the action indicator.</p></li>
+<li><p>col_new (str): The name of the new column to be added to the DataFrame to store the action indicator.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The input DataFrame with the new ‘col_new’ column added, containing the action indicator.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.difference">
+<span class="sig-name descname"><span class="pre">difference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.difference"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.difference" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate the difference between two columns in the DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>col1 (str): The name of the first column.</p></li>
+<li><p>col2 (str): The name of the second column.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>Column: A PySpark Column representing the difference between the values in ‘col1’ and ‘col2’.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.evol">
+<span class="sig-name descname"><span class="pre">evol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ef</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.evol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.evol" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate the evolution of a main column over different windows in the DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>windows (dict): A dictionary containing the window definitions, with window names as keys.</p></li>
+<li><p>main_col (str): The name of the main column for which evolution is calculated.</p></li>
+<li><p>prefix (str): The prefix to be added to new column names (optional).</p></li>
+<li><p>ef (str): The evolution feature name (optional).</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with additional columns representing the evolution of the main column.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.in_vs_out">
+<span class="sig-name descname"><span class="pre">in_vs_out</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.in_vs_out"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.in_vs_out" title="Permalink to this definition">#</a></dt>
+<dd><p>Calculate the difference between the average values of a main column inside and outside specific windows.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>main_col (str): The name of the main column for which the comparison is performed.</p></li>
+<li><p>windows (dict): A dictionary containing the window definitions, with window names as keys.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with additional columns representing the comparison between average values inside and outside the windows.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.create_features_count">
+<span class="sig-name descname"><span class="pre">create_features_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">main_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">windows</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ftype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">count_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">only_sum</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calc_evol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.create_features_count"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.create_features_count" title="Permalink to this definition">#</a></dt>
+<dd><p>Create features based on the count of occurrences of a main column within specified windows.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>main_col (str): The name of the main column for which the count features will be created.</p></li>
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>windows (dict): A dictionary containing the window definitions, with window names as keys.</p></li>
+<li><p>ftype (str, optional): The feature type (e.g., ‘IN’ or ‘OUT’) to be considered in case of special processing (default: None).</p></li>
+<li><p>count_col (str, optional): The name of the column representing the count (default: None).</p></li>
+<li><p>only_sum (bool, optional): If True, only the sum of counts within each window will be calculated (default: False).</p></li>
+<li><p>calc_evol (bool, optional): If True, the evolution of counts between windows will be calculated (default: True).</p></li>
+<li><p>no_action (bool, optional): If True, the count will be treated as 0 if no action was performed (default: False).</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with additional columns representing the count features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.create_features_count_consec">
+<span class="sig-name descname"><span class="pre">create_features_count_consec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streak_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minus_windows</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.create_features_count_consec"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.create_features_count_consec" title="Permalink to this definition">#</a></dt>
+<dd><p>Create features based on the count of occurrences of a main column within specified windows.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>main_col (str): The name of the main column for which the count features will be created.</p></li>
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>windows (dict): A dictionary containing the window definitions, with window names as keys.</p></li>
+<li><p>ftype (str, optional): The feature type (e.g., ‘IN’ or ‘OUT’) to be considered in case of special processing (default: None).</p></li>
+<li><p>count_col (str, optional): The name of the column representing the count (default: None).</p></li>
+<li><p>only_sum (bool, optional): If True, only the sum of counts within each window will be calculated (default: False).</p></li>
+<li><p>calc_evol (bool, optional): If True, the evolution of counts between windows will be calculated (default: True).</p></li>
+<li><p>no_action (bool, optional): If True, the count will be treated as 0 if no action was performed (default: False).</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with additional columns representing the count features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.drop_temp_cols">
+<span class="sig-name descname"><span class="pre">drop_temp_cols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.drop_temp_cols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.drop_temp_cols" title="Permalink to this definition">#</a></dt>
+<dd><p>Drop temporary columns from the DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with temporary columns removed.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.execute">
+<em class="property"><span class="pre">abstract</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/main_feature_extraction.html#FeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.main_feature_extraction.FeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Abstract method to be implemented in subclasses for executing the feature extraction process.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="refill-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">refill_feature_extraction.py</span></code><a class="headerlink" href="#refill-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.refill_feature_extraction.RefillFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.refill_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">RefillFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.refill.Refill</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/refill_feature_extraction.html#RefillFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.refill_feature_extraction.RefillFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Subclass for feature extraction specific to Refill entity.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>entity (Refill, optional): An instance of the Refill class. Defaults to Refill().</p></li>
+</ul>
+</dd>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>entity (Refill): An instance of the Refill class.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.refill_feature_extraction.RefillFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/refill_feature_extraction.html#RefillFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.refill_feature_extraction.RefillFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the feature extraction process for Refill data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sc-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">sc_feature_extraction.py</span></code><a class="headerlink" href="#sc-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.sc_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">ScFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sc_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.sc_merge.ScMerge</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/sc_feature_extraction.html#ScFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Subclass for feature extraction specific to Refill entity.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>entity (Refill, optional): An instance of the Refill class. Defaults to Refill().</p></li>
+</ul>
+</dd>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>entity (Refill): An instance of the Refill class.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.extract_sc_features">
+<span class="sig-name descname"><span class="pre">extract_sc_features</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/sc_feature_extraction.html#ScFeatureExtraction.extract_sc_features"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.extract_sc_features" title="Permalink to this definition">#</a></dt>
+<dd><p>Extract SC features based on new and origin voice hours, data GB, and amount TTC.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with extracted SC features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.get_info_from_offer_dict">
+<span class="sig-name descname"><span class="pre">get_info_from_offer_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sc_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/sc_feature_extraction.html#ScFeatureExtraction.get_info_from_offer_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.get_info_from_offer_dict" title="Permalink to this definition">#</a></dt>
+<dd><p>Get information from the offer dictionary (sc_dict) and join it with the input DataFrame (df).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>sc_dict (DataFrame): DataFrame containing information about the ScMerge entity.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with information from the offer dictionary joined with the input DataFrame.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.create_features_sc_change_latest">
+<span class="sig-name descname"><span class="pre">create_features_sc_change_latest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msisdn_3M</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/sc_feature_extraction.html#ScFeatureExtraction.create_features_sc_change_latest"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.create_features_sc_change_latest" title="Permalink to this definition">#</a></dt>
+<dd><p>Create features related to the latest ScMerge change for each MSISDN within the specified time window.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+<li><p>col_MSISDN (str): Name of the column representing the MSISDN.</p></li>
+<li><p>col_DATE (str): Name of the column representing the date.</p></li>
+<li><p>msisdn_3M (WindowSpec): Window specification for the 3-month time period.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with the newly created features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/sc_feature_extraction.html#ScFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.sc_feature_extraction.ScFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the feature extraction process for Refill data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="traffic-data-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">traffic_data_feature_extraction.py</span></code><a class="headerlink" href="#traffic-data-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.traffic_data_feature_extraction.TrafficDataFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.traffic_data_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">TrafficDataFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.traffic_data.TrafficData</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/traffic_data_feature_extraction.html#TrafficDataFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.traffic_data_feature_extraction.TrafficDataFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.traffic_data_feature_extraction.TrafficDataFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/traffic_data_feature_extraction.html#TrafficDataFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.traffic_data_feature_extraction.TrafficDataFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the feature extraction process for the TrafficData entity.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with the newly extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="traffic-sms-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">traffic_sms_feature_extraction.py</span></code><a class="headerlink" href="#traffic-sms-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.traffic_sms_feature_extraction.TrafficSmsFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.traffic_sms_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">TrafficSmsFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.traffic_sms.TrafficSms</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/traffic_sms_feature_extraction.html#TrafficSmsFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.traffic_sms_feature_extraction.TrafficSmsFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.traffic_sms_feature_extraction.TrafficSmsFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/traffic_sms_feature_extraction.html#TrafficSmsFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.traffic_sms_feature_extraction.TrafficSmsFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the feature extraction process for the TrafficSms entity.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame with the newly extracted features.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="voice-in-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_in_feature_extraction.py</span></code><a class="headerlink" href="#voice-in-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_in_feature_extraction.VoiceInFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.voice_in_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">VoiceInFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.voice_in.VoiceIn</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_in_feature_extraction.html#VoiceInFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_in_feature_extraction.VoiceInFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_in_feature_extraction.VoiceInFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_in_feature_extraction.html#VoiceInFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_in_feature_extraction.VoiceInFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the VoiceInFeatureExtraction process on the input DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The input DataFrame on which the feature extraction will be performed.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The resulting DataFrame after feature extraction.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="voice-out-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_out_feature_extraction.py</span></code><a class="headerlink" href="#voice-out-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_out_feature_extraction.VoiceOutFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.voice_out_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">VoiceOutFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.voice_out.VoiceOut</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_out_feature_extraction.html#VoiceOutFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_out_feature_extraction.VoiceOutFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Feature extraction process for Voice In-Out traffic.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>voice_in (DataFrame): DataFrame containing voice in traffic data.</p></li>
+<li><p>voice_out (DataFrame): DataFrame containing voice out traffic data.</p></li>
+<li><p>entity (VoiceInOut, optional): The entity for feature extraction (default is VoiceInOut).</p></li>
+</ul>
+</dd>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>voice_in (DataFrame): DataFrame containing voice in traffic data.</p></li>
+<li><p>voice_out (DataFrame): DataFrame containing voice out traffic data.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_out_feature_extraction.VoiceOutFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_out_feature_extraction.html#VoiceOutFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_out_feature_extraction.VoiceOutFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the VoiceInOutFeatureExtraction process on the input DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame, optional): The input DataFrame on which the feature extraction will be performed. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The resulting DataFrame after feature extraction.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="voice-in-out-feature-extraction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_in_out_feature_extraction.py</span></code><a class="headerlink" href="#voice-in-out-feature-extraction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">stages.feature_extraction_stage.voice_in_out_feature_extraction.</span></span><span class="sig-name descname"><span class="pre">VoiceInOutFeatureExtraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">voice_out</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entity=&lt;entities.voice_in_out.VoiceInOut</span> <span class="pre">object&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_in_out_feature_extraction.html#VoiceInOutFeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Feature extraction process for Voice In-Out traffic.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>voice_in (DataFrame): DataFrame containing voice in traffic data.</p></li>
+<li><p>voice_out (DataFrame): DataFrame containing voice out traffic data.</p></li>
+<li><p>entity (VoiceInOut, optional): The entity for feature extraction (default is VoiceInOut).</p></li>
+</ul>
+</dd>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>voice_in (DataFrame): DataFrame containing voice in traffic data.</p></li>
+<li><p>voice_out (DataFrame): DataFrame containing voice out traffic data.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction.in_out_join">
+<span class="sig-name descname"><span class="pre">in_out_join</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df_in</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">df_out</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_in_out_feature_extraction.html#VoiceInOutFeatureExtraction.in_out_join"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction.in_out_join" title="Permalink to this definition">#</a></dt>
+<dd><p>Join voice in and voice out DataFrames based on MSISDN and date.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df_in (DataFrame): DataFrame containing voice in traffic data.</p></li>
+<li><p>df_out (DataFrame): DataFrame containing voice out traffic data.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The joined DataFrame containing both voice in and voice out data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction.execute">
+<span class="sig-name descname"><span class="pre">execute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/stages/feature_extraction_stage/voice_in_out_feature_extraction.html#VoiceInOutFeatureExtraction.execute"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#stages.feature_extraction_stage.voice_in_out_feature_extraction.VoiceInOutFeatureExtraction.execute" title="Permalink to this definition">#</a></dt>
+<dd><p>Execute the VoiceInOutFeatureExtraction process on the input DataFrame.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame, optional): The input DataFrame on which the feature extraction will be performed. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The resulting DataFrame after feature extraction.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="Feature%20Engineering%20Stage.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Feature Engineering Stage</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="Preprocessing%20Stage.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Preprocessing Stage</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Feature Extraction Stage</a><ul>
+<li><a class="reference internal" href="#adm-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">adm_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#msisdn-base-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">msisdn_base_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#complaints-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">complaints_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#main-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">main_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#refill-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">refill_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#sc-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">sc_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#traffic-data-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">traffic_data_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#traffic-sms-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">traffic_sms_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-in-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">voice_in_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-out-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">voice_out_feature_extraction.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-in-out-feature-extraction-py"><code class="docutils literal notranslate"><span class="pre">voice_in_out_feature_extraction.py</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/scripts/furo.js"></script>
+    <script src="_static/js/hoverxref.js"></script>
+    <script src="_static/js/tooltipster.bundle.min.js"></script>
+    <script src="_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

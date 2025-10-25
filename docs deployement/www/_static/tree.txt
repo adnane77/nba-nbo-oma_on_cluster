@@ -1,0 +1,99 @@
+nba-nbo-oma/
+├── common/
+│   ├── hardcoded.py
+│   └── utils.py
+├── data_preparation/
+│   ├── pipeline_inititation/
+│   │   ├── feature_store_init.py
+│   │   ├── feature_store_init_base.py
+│   │   ├── feature_store_init_data_sms.py
+│   │   ├── feature_store_init_merge.py
+│   │   ├── feature_store_init_refill_adm.py
+│   │   ├── feature_store_init_sc.py
+│   │   ├── feature_store_init_voice.py
+│   │   └── feature_store_init_complaints.py
+│   ├── data_source.py
+│   ├── feature_store.py
+│   ├── churn_campaign.py
+│   ├── complement_list.py
+│   ├── retarget_campaign.py
+│   └── needed_imports.py
+├── entities/
+│   ├── msisdn_base.py
+│   ├── cg_tg.py
+│   ├── history_change_msisdn.py
+│   ├── model.py
+│   ├── offer.py
+│   ├── training.py
+│   ├── refill.py
+│   ├── sc_change.py
+│   ├── sc_complement.py
+│   ├── sc_merge.py
+│   ├── traffic_data.py
+│   ├── traffic_sms.py
+│   ├── voice_in.py
+│   ├── voice_out.py
+│   ├── voice_in_out.py
+│   ├── adm.py
+│   ├── tac.py
+│   ├── complaints.py
+│   ├── cell_extraction.py
+│   ├── export_a.py
+│   ├── export_gb.py
+│   ├── export_otarie.py
+│   ├── prediction.py
+│   ├── cg_tg.py
+│   └── feature_store.py
+├── pipelines/
+│   ├── pipeline.py
+│   ├── write_load_pipeline.py
+│   └── write_read_pipeline.py
+├── stages/
+│   ├── preprocessing_stage/
+│   │   ├── main_preprocessing.py
+│   │   ├── base_preprocessing.py
+│   │   ├── refill_preprocessing.py
+│   │   ├── sc_change_preprocessing.py
+│   │   ├── sc_complement_preprocessing.py
+│   │   ├── sc_merge_preprocessing.py
+│   │   ├── traffic_data_preprocessing.py
+│   │   ├── traffic_sms_preprocessing.py
+│   │   ├── voice_in_preprocessing.py
+│   │   ├── voice_out_preprocessing.py
+│   │   ├── adm_preprocessing.py
+│   │   ├── complaints_preprocessing.py
+│   │   ├── cell_extraction_preprocessing.py
+│   │   ├── export_a_preprocessing.py
+│   │   ├── export_gb_preprocessing.py
+│   │   └── export_otarie_preprocessing.py
+│   ├── feature_extraction_stage/
+│   │   ├── main_feature_extraction.py
+│   │   ├── msisdn_base_feature_extraction.py
+│   │   ├── refill_feature_extraction.py
+│   │   ├── sc_feature_extraction.py
+│   │   ├── traffic_data_feature_extraction.py
+│   │   ├── traffic_sms_feature_extraction.py
+│   │   ├── voice_in_feature_extraction.py
+│   │   ├── voice_out_feature_extraction.py
+│   │   ├── voice_in_out_feature_extraction.py
+│   │   ├── adm_feature_extraction.py
+│   │   ├── complaints_feature_extraction.py
+│   │   ├── cell_extraction_feature_extraction.py
+│   │   ├── export_a_feature_extraction.py
+│   │   ├── export_gb_feature_extraction.py
+│   │   └── export_otarie_feature_extraction.py
+│   ├── feature_engineering_stage/
+│   │   ├── postprocessing_main.py
+│   │   ├── postprocessing.py
+│   │   └── merge_tables.py
+│   └── ml_stage/
+│       ├── cg_tg_update.py
+│       ├── main_label.py
+│       ├── main_training_set.py
+│       ├── onehotencoder.py
+│       ├── train_with_different_evol_calculation.ipynb
+│       └── predict_churn.py
+└── README.md
+
+
+

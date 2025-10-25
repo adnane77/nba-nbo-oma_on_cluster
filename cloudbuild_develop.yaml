@@ -1,0 +1,5 @@
+steps:
+  - name: google/cloud-sdk:alpine
+    args:
+      - ./bash_develop.sh
+    

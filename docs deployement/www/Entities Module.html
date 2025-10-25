@@ -1,0 +1,1571 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Pipelines Module" href="Pipelines%20Module.html" /><link rel="prev" title="Data Preparation Module" href="Data%20Preparation%20Module.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>Entities Module - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="Project%20Overview.html">Project Overview</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="Source%20Code.html">Source Code</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Common%20Module.html">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="Stages%20Module.html">Stages Module</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Feature%20Extraction%20Stage.html">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="entities-module">
+<h1>Entities Module<a class="headerlink" href="#entities-module" title="Permalink to this heading">#</a></h1>
+<section id="msisdn-base-py">
+<h2><code class="docutils literal notranslate"><span class="pre">msisdn_base.py</span></code><a class="headerlink" href="#msisdn-base-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.msisdn_base.MsisdnBase">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.msisdn_base.</span></span><span class="sig-name descname"><span class="pre">MsisdnBase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/msisdn_base.html#MsisdnBase"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.msisdn_base.MsisdnBase" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘msisdn_base’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>co_id (str): The ‘co_id’ column name.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>status_eod (str): The ‘status_EOD’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>activ (str): The ‘ACTIV’ column name.</p></li>
+<li><p>resil (str): The ‘RESIL’ column name.</p></li>
+<li><p>status_new (str): The ‘status_new’ column name.</p></li>
+<li><p>date_activ (str): The ‘date_ACTIV’ column name.</p></li>
+<li><p>max_date (str): The ‘max_date’ column name.</p></li>
+<li><p>date_event (str): The ‘date_event’ column name.</p></li>
+<li><p>susp_s01 (str): The ‘SUSP_S01’ column name.</p></li>
+<li><p>susp_s03 (str): The ‘SUSP_S03’ column name.</p></li>
+<li><p>rehab_s01 (str): The ‘REHAB_S01’ column name.</p></li>
+<li><p>rehab_s03 (str): The ‘REHAB_S03’ column name.</p></li>
+<li><p>only_resil (str): The ‘only_RESIL’ column name.</p></li>
+<li><p>next_resil (str): The ‘next_RESIL’ column name.</p></li>
+<li><p>prev_date (str): The ‘prev_DATE’ column name.</p></li>
+<li><p>prev_status (str): The ‘prev_STATUS’ column name.</p></li>
+<li><p>bill_cycle (str): The ‘bill_cycle’ column name.</p></li>
+<li><p>acquisition_channel (str): The ‘acquisition_channel’ column name.</p></li>
+<li><p>bill (str): The ‘bill’ column name.</p></li>
+<li><p>tenure (str): The ‘TENURE’ column name.</p></li>
+<li><p>activ_date (str): The ‘ACTIV_date’ column name.</p></li>
+<li><p>start_streak (str): The ‘start_streak’ column name.</p></li>
+<li><p>status (str): The ‘status’ column name.</p></li>
+<li><p>streak_id (str): The ‘streak_ID’ column name.</p></li>
+<li><p>streak_counter (str): The ‘streak_counter’ column name.</p></li>
+<li><p>status_lag (str): The ‘status_lag’ column name.</p></li>
+<li><p>becomes_susp_s01 (str): The ‘BECOMES_SUSP_S01’ column name.</p></li>
+<li><p>date_lag (str): The ‘DATE_LAG’ column name.</p></li>
+<li><p>dur_between_susp_s01 (str): The ‘DUR_BETWEEN_SUSP_S01’ column name.</p></li>
+<li><p>status_ff (str): The ‘status_ff’ column name.</p></li>
+<li><p>status_fb (str): The ‘status_fb’ column name.</p></li>
+<li><p>activ_ff (str): The ‘ACTIV_ff’ column name.</p></li>
+<li><p>activ_fb (str): The ‘ACTIV_fb’ column name.</p></li>
+<li><p>bill_ff (str): The ‘bill_ff’ column name.</p></li>
+<li><p>bill_fb (str): The ‘bill_fb’ column name.</p></li>
+<li><p>co_id_ff (str): The ‘co_id_ff’ column name.</p></li>
+<li><p>co_id_fb (str): The ‘co_id_fb’ column name.</p></li>
+<li><p>acquisition_channel_ff (str): The ‘acquisition_channel_ff’ column name.</p></li>
+<li><p>acquisition_channel_fb (str): The ‘acquisition_channel_fb’ column name.</p></li>
+<li><p>is_susp_s01 (str): The ‘IS_SUSP_S01’ column name.</p></li>
+<li><p>is_susp_s03 (str): The ‘IS_SUSP_S03’ column name.</p></li>
+<li><p>is_susp_s03_04 (str): The ‘IS_SUSP_S03_04’ column name.</p></li>
+<li><p>is_susp_s03_04_ff (str): The ‘IS_SUSP_S03_04_ff’ column name.</p></li>
+<li><p>is_susp_s03_04_fb (str): The ‘IS_SUSP_S03_04_fb’ column name.</p></li>
+<li><p>is_resil (str): The ‘is_RESIL’ column name.</p></li>
+<li><p>is_activ (str): The ‘is_ACTIV’ column name.</p></li>
+<li><p>is_rehab_s03 (str): The ‘is_REHAB_S03’ column name.</p></li>
+<li><p>is_rehab_s01 (str): The ‘is_REHAB_S01’ column name.</p></li>
+<li><p>id_susp (str): The ‘ID_SUSP’ column name.</p></li>
+<li><p>days_since_last_susp_s01_3m (str): The ‘DAYS_SINCE_LAST_SUSP_S01_3M’ column name.</p></li>
+<li><p>becomes_rehab_s01 (str): The ‘BECOMES_REHAB_S01’ column name.</p></li>
+<li><p>id_rehab (str): The ‘ID_REHAB’ column name.</p></li>
+<li><p>days_since_last_rehab_s01_3m (str): The ‘DAYS_SINCE_LAST_REHAB_S01_3M’ column name.</p></li>
+<li><p>count_susp_s01_3m (str): The ‘COUNT_SUSP_S01_3M’ column name.</p></li>
+<li><p>count_susp_s01_2m (str): The ‘COUNT_SUSP_S01_2M’ column name.</p></li>
+<li><p>count_susp_s01_1m (str): The ‘COUNT_SUSP_S01_1M’ column name.</p></li>
+<li><p>count_susp_s01_all (str): The ‘COUNT_SUSP_S01_all’ column name.</p></li>
+<li><p>temp_is_susp_s01_d1 (str): The ‘temp_IS_SUSP_S01_D-1’ column name.</p></li>
+<li><p>temp_cum_sum_day_susp_s01_d1 (str): The ‘temp_CUM_SUM_DAY_SUSP_S01_D-1’ column name.</p></li>
+<li><p>temp_consec_days_susp_s01 (str): The ‘temp_CONSEC_DAYS_SUSP_S01’ column name.</p></li>
+<li><p>index (str): The ‘index’ column name.</p></li>
+<li><p>test_status (str): The ‘test_status’ column name.</p></li>
+<li><p>encoded_status (list): List of encoded status names.</p></li>
+<li><p>dict_cols (dict): Dictionary containing column mappings.</p></li>
+<li><p>status_labels (list): List of status labels.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped.</p></li>
+<li><p>min_date (datetime.date): Minimum date value for reference.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.msisdn_base.MsisdnBase.get_table_schema">
+<span class="sig-name descname"><span class="pre">get_table_schema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">struct_type</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/msisdn_base.html#MsisdnBase.get_table_schema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.msisdn_base.MsisdnBase.get_table_schema" title="Permalink to this definition">#</a></dt>
+<dd><p>Retrieves the table schema as a StructType list of columns using struct_type information.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>StructType: The schema of the table.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.msisdn_base.MsisdnBase.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/msisdn_base.html#MsisdnBase.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.msisdn_base.MsisdnBase.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘msisdn_base’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.msisdn_base.MsisdnBase.load_history_raw_data">
+<span class="sig-name descname"><span class="pre">load_history_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">list_extraction_dates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/msisdn_base.html#MsisdnBase.load_history_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.msisdn_base.MsisdnBase.load_history_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘msisdn_base’ data source for historical data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>list_extraction_dates (list, optional): List of extraction dates. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the historical raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.msisdn_base.MsisdnBase.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/msisdn_base.html#MsisdnBase.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.msisdn_base.MsisdnBase.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves the DataFrame as a parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The DataFrame to be saved.</p></li>
+<li><p>stage (str): The stage where the parquet file will be saved.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>None</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="adm-py">
+<h2><code class="docutils literal notranslate"><span class="pre">adm.py</span></code><a class="headerlink" href="#adm-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.adm.Adm">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.adm.</span></span><span class="sig-name descname"><span class="pre">Adm</span></span><a class="reference internal" href="_modules/entities/adm.html#Adm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.adm.Adm" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘adm’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>tac (str): The ‘TAC’ column name.</p></li>
+<li><p>tac_old (str): The ‘TAC_old’ column name.</p></li>
+<li><p>tac_new (str): The ‘TAC_new’ column name.</p></li>
+<li><p>month (str): The ‘month’ column name.</p></li>
+<li><p>camera_resolution (str): The ‘CAMERA_RESOLUTION’ column name.</p></li>
+<li><p>nb_cpu_for_mm (str): The ‘PROCESSOR_CORES’ column name.</p></li>
+<li><p>screen_size_pixels (str): The ‘SCREEN_RESOLUTION’ column name.</p></li>
+<li><p>lte_frequencies_supported (str): The ‘LTE_FREQUENCIES_SUPPORTED’ column name.</p></li>
+<li><p>user_int_memory (str): The ‘USER_INT_MEMORY’ column name.</p></li>
+<li><p>comparable_features (list): List of comparable features.</p></li>
+<li><p>cols_to_select (list): List of columns to be selected.</p></li>
+<li><p>ranking_dict (dict): Dictionary containing ranking information for specific features.</p></li>
+<li><p>bool_map (dict): Dictionary mapping ‘Yes’/’No’ values to ‘T’/’F’.</p></li>
+<li><p>adm_dates (list): List of ‘adm’ dates.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.adm.Adm.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/adm.html#Adm.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.adm.Adm.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘adm’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.adm.Adm.get_start_date">
+<span class="sig-name descname"><span class="pre">get_start_date</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/adm.html#Adm.get_start_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.adm.Adm.get_start_date" title="Permalink to this definition">#</a></dt>
+<dd><p>Gets the start date from the ‘Refill’ class.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>str: The start date.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="billing-info-py">
+<h2><code class="docutils literal notranslate"><span class="pre">billing_info.py</span></code><a class="headerlink" href="#billing-info-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.billing_info.BillingInfo">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.billing_info.</span></span><span class="sig-name descname"><span class="pre">BillingInfo</span></span><a class="reference internal" href="_modules/entities/billing_info.html#BillingInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.billing_info.BillingInfo" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘billing_info’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name (Note: Please uncomment the relevant line if needed).</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>payment_date (str): The ‘payment_date’ column name.</p></li>
+<li><p>emission_date (str): The ‘emission_date’ column name.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped during data loading.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.billing_info.BillingInfo.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/billing_info.html#BillingInfo.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.billing_info.BillingInfo.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘billing_info’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data with corrected date formats for ‘payment_date’ and ‘emission_date’ columns.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="cg-tg-py">
+<h2><code class="docutils literal notranslate"><span class="pre">cg_tg.py</span></code><a class="headerlink" href="#cg-tg-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.cg_tg.CgTg">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.cg_tg.</span></span><span class="sig-name descname"><span class="pre">CgTg</span></span><a class="reference internal" href="_modules/entities/cg_tg.html#CgTg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.cg_tg.CgTg" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘cg-tg’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>status (str): The ‘status’ column name.</p></li>
+<li><p>msisdn_old (str): The ‘msisdn_old’ column name.</p></li>
+<li><p>msisdn_control (str): The ‘msisdn_control’ column name.</p></li>
+<li><p>msisdn_target (str): The ‘msisdn_target’ column name.</p></li>
+<li><p>group (str): The ‘group’ column name.</p></li>
+<li><p>control (str): The control flag column name.</p></li>
+<li><p>target (str): The target flag column name.</p></li>
+<li><p>prop_TG (float): The proportion of target data.</p></li>
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>saving_type (str): The saving type for the data source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.cg_tg.CgTg.load_cg_tg">
+<span class="sig-name descname"><span class="pre">load_cg_tg</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/cg_tg.html#CgTg.load_cg_tg"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.cg_tg.CgTg.load_cg_tg" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads data from the ‘cg-tg’ data source.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing data from the ‘cg-tg’ data source.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.cg_tg.CgTg.load_previous_stage">
+<span class="sig-name descname"><span class="pre">load_previous_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/cg_tg.html#CgTg.load_previous_stage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.cg_tg.CgTg.load_previous_stage" title="Permalink to this definition">#</a></dt>
+<dd><p>Load data from the previous stage.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>stage (str): The current stage name.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing data from the previous stage.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.cg_tg.CgTg.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/cg_tg.html#CgTg.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.cg_tg.CgTg.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Save only new ‘msisdn’ to Control/Target split.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (object): The PySpark DataFrame.</p></li>
+<li><p>stage (str): The pipeline stage.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="complaints-py">
+<h2><code class="docutils literal notranslate"><span class="pre">complaints.py</span></code><a class="headerlink" href="#complaints-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.complaints.Complaints">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.complaints.</span></span><span class="sig-name descname"><span class="pre">Complaints</span></span><a class="reference internal" href="_modules/entities/complaints.html#Complaints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.complaints.Complaints" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘complaints’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>subject (str): The ‘subject’ column name.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>reason (str): The ‘reason’ column name.</p></li>
+<li><p>resolved (str): The ‘resolved’ column name.</p></li>
+<li><p>rubrique_name (str): The ‘rubrique_name’ column name.</p></li>
+<li><p>reason_category (str): The ‘reason_category’ column name.</p></li>
+<li><p>case_origin (str): The ‘case_origin’ column name.</p></li>
+<li><p>type_of_call (str): The ‘type_of_call’ column name.</p></li>
+<li><p>count_complaints (str): The ‘COUNT_COMPLAINTS’ column name.</p></li>
+<li><p>open_date (str): The ‘open_date’ column name.</p></li>
+<li><p>close_date (str): The ‘close_date’ column name.</p></li>
+<li><p>duration (str): The ‘duration’ column name.</p></li>
+<li><p>count_resolved (str): The ‘count_resolved’ column name.</p></li>
+<li><p>categories (dict): Dictionary containing complaint categories and their corresponding keywords.</p></li>
+<li><p>subjects (dict): Dictionary containing complaint subjects and their corresponding keywords.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.complaints.Complaints.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/complaints.html#Complaints.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.complaints.Complaints.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘complaints’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="feature-store-py">
+<h2><code class="docutils literal notranslate"><span class="pre">feature_store.py</span></code><a class="headerlink" href="#feature-store-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.feature_store.FeatureStore">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.feature_store.</span></span><span class="sig-name descname"><span class="pre">FeatureStore</span></span><a class="reference internal" href="_modules/entities/feature_store.html#FeatureStore"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.feature_store.FeatureStore" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘FeatureStore’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>label (str): The ‘LABEL_SUSP_S03’ column name.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.feature_store.FeatureStore.load_parquet">
+<span class="sig-name descname"><span class="pre">load_parquet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/feature_store.html#FeatureStore.load_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.feature_store.FeatureStore.load_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads data from the ‘merge_features’ stage as a Parquet file.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the data from the ‘merge_features’ stage.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.feature_store.FeatureStore.load_previous_stage">
+<span class="sig-name descname"><span class="pre">load_previous_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/feature_store.html#FeatureStore.load_previous_stage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.feature_store.FeatureStore.load_previous_stage" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads data from the previous stage as a Parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>stage (str): The name of the previous stage.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>function: A function reference to load_parquet method for now.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.feature_store.FeatureStore.save_init">
+<span class="sig-name descname"><span class="pre">save_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saving_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'overwrite'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/feature_store.html#FeatureStore.save_init"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.feature_store.FeatureStore.save_init" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves the initial data into the FeatureStore.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The DataFrame containing the data to be saved.</p></li>
+<li><p>stage (str): The name of the stage.</p></li>
+<li><p>saving_mode (str, optional): The saving mode. Defaults to ‘overwrite’.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.feature_store.FeatureStore.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saving_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'append'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/feature_store.html#FeatureStore.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.feature_store.FeatureStore.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves data into the FeatureStore as a Parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The DataFrame containing the data to be saved.</p></li>
+<li><p>stage (str): The name of the stage.</p></li>
+<li><p>saving_mode (str, optional): The saving mode. Defaults to ‘append’.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="history-change-msisdn-py">
+<h2><code class="docutils literal notranslate"><span class="pre">history_change_msisdn.py</span></code><a class="headerlink" href="#history-change-msisdn-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.history_change_msisdn.HistoryChangeMsisdn">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.history_change_msisdn.</span></span><span class="sig-name descname"><span class="pre">HistoryChangeMsisdn</span></span><a class="reference internal" href="_modules/entities/history_change_msisdn.html#HistoryChangeMsisdn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.history_change_msisdn.HistoryChangeMsisdn" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘history_change_msisdn’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>old_msisdn (str): The ‘old_msisdn’ column name.</p></li>
+<li><p>new_msisdn (str): The ‘new_msisdn’ column name.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>flag_resil (str): The ‘flag_resil’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>changement_date (str): The ‘changement_date’ column name.</p></li>
+<li><p>resil_date (str): The ‘resil_date’ column name.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.history_change_msisdn.HistoryChangeMsisdn.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/history_change_msisdn.html#HistoryChangeMsisdn.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.history_change_msisdn.HistoryChangeMsisdn.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘history_change_msisdn’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="model-py">
+<h2><code class="docutils literal notranslate"><span class="pre">model.py</span></code><a class="headerlink" href="#model-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.model.Model">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.model.</span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/model.html#Model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.model.Model" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing a predictive model for churn prediction.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>date (str): The column name for the date feature used in the model.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, model_index=2): Initializes the Model class with the specified model index.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="offer-py">
+<h2><code class="docutils literal notranslate"><span class="pre">offer.py</span></code><a class="headerlink" href="#offer-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.offer.Offer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.offer.</span></span><span class="sig-name descname"><span class="pre">Offer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type_offer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'regular'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">creation_date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">datetime.date(2023,</span> <span class="pre">10,</span> <span class="pre">12)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘Offer’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>max_pred_churn_dict (dict): Dictionary containing the maximum predicted churn values for different offer types.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped.</p></li>
+<li><p>type_offer (str): Type of the offer (‘regular’ by default).</p></li>
+<li><p>creation_date (datetime.date): Date of offer creation.</p></li>
+<li><p>name (str): Name of the offer training set.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, type_offer=’regular’, creation_date=datetime.date.today(), step=False): Constructor method initializing the ‘Offer’ class.</p></li>
+<li><p>load_parquet(self): Loads parquet data from the ‘merge_features’ stage.</p></li>
+<li><p>load_by_duration(self, duration, end_date=Environment.extraction_end_date): Loads data by a specified duration.</p></li>
+<li><p>save_parquet(self, df, stage=None, saving_mode=’append’): Saves the DataFrame as a parquet file.</p></li>
+<li><p>load_by_month(self, date_load): Loads data by month.</p></li>
+<li><p>load_history(self, year=None): Loads historical data for the offer.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.offer.Offer.load_parquet">
+<span class="sig-name descname"><span class="pre">load_parquet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer.load_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer.load_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads parquet data from the ‘merge_features’ stage.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the loaded data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.offer.Offer.load_by_duration">
+<span class="sig-name descname"><span class="pre">load_by_duration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end_date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">datetime.date(2023,</span> <span class="pre">10,</span> <span class="pre">11)</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer.load_by_duration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer.load_by_duration" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads data by a specified duration.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>duration (int): The duration for which data will be loaded.</p></li>
+<li><p>end_date (datetime.date, optional): End date for the data loading. Defaults to Environment.extraction_end_date.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the loaded data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.offer.Offer.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saving_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'append'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves the DataFrame as a parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The DataFrame to be saved.</p></li>
+<li><p>stage (str, optional): The stage where the parquet file will be saved. Defaults to ‘training’.</p></li>
+<li><p>saving_mode (str, optional): The saving mode for the DataFrame. Defaults to ‘append’.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.offer.Offer.load_by_month">
+<span class="sig-name descname"><span class="pre">load_by_month</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">date_load</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer.load_by_month"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer.load_by_month" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads data by month.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>date_load (datetime.date): The date for which data will be loaded.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the loaded data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.offer.Offer.load_history">
+<span class="sig-name descname"><span class="pre">load_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">year</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/offer.html#Offer.load_history"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.offer.Offer.load_history" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads historical data for the offer.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>year (int, optional): The year for which historical data will be loaded. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the historical data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="prediction-py">
+<h2><code class="docutils literal notranslate"><span class="pre">prediction.py</span></code><a class="headerlink" href="#prediction-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.prediction.Prediction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.prediction.</span></span><span class="sig-name descname"><span class="pre">Prediction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">billing_date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/prediction.html#Prediction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.prediction.Prediction" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘Prediction’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>discrete_features (list): List of discrete features.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>churn_score (str): The ‘churn_score’ column name.</p></li>
+<li><p>bill (str): The ‘bill’ column name.</p></li>
+<li><p>group (str): The ‘group’ column name.</p></li>
+<li><p>target (str): The ‘Target’ column name.</p></li>
+<li><p>dict_size_list (dict): Dictionary containing size values for different dates.</p></li>
+<li><p>model_index (int): Index of the model used for prediction.</p></li>
+<li><p>billing_date (datetime.date): Billing date for the prediction.</p></li>
+<li><p>list_size (int): Size value retrieved based on the billing date.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, model_index=2, billing_date=None): Constructor method initializing the ‘Prediction’ class.</p></li>
+<li><p>save_csv(self, df, stage, target_only=True): Saves the DataFrame as a CSV file.</p></li>
+<li><p>save_parquet(self, df, stage, saving_mode=’append’, min_date=None): Saves the DataFrame as a parquet file.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.prediction.Prediction.save_csv">
+<span class="sig-name descname"><span class="pre">save_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/prediction.html#Prediction.save_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.prediction.Prediction.save_csv" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves the DataFrame as a CSV file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (DataFrame): The DataFrame to be saved.</p></li>
+<li><p>stage (str): The stage where the CSV file will be saved.</p></li>
+<li><p>target_only (bool, optional): If True, saves only the target data. Defaults to True.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.prediction.Prediction.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">saving_mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'append'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_date</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/prediction.html#Prediction.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.prediction.Prediction.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Saves the DataFrame as a parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>df (DataFrame): The DataFrame to be saved.
+- stage (str): The stage where the parquet file will be saved.
+- saving_mode (str, optional): The saving mode for the DataFrame. Defaults to ‘append’.
+- min_date (datetime.date, optional): Minimum date value for reference. Defaults to None.</p>
+</dd>
+<dt>Returns:</dt><dd><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="refill-py">
+<h2><code class="docutils literal notranslate"><span class="pre">refill.py</span></code><a class="headerlink" href="#refill-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.refill.Refill">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.refill.</span></span><span class="sig-name descname"><span class="pre">Refill</span></span><a class="reference internal" href="_modules/entities/refill.html#Refill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.refill.Refill" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘Refill’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>refill_date (str): The ‘refill_date’ column name.</p></li>
+<li><p>refill_amount (str): The ‘refill_amount’ column name.</p></li>
+<li><p>volume_refill (str): The ‘VOLUME_REFILL’ column name.</p></li>
+<li><p>count_refill (str): The ‘COUNT_REFILL’ column name.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self): Constructor method initializing the ‘Refill’ class.</p></li>
+<li><p>load_raw_data(self, co_id=None): Loads raw data from the ‘Refill’ data source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.refill.Refill.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/refill.html#Refill.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.refill.Refill.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘Refill’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sc-change-py">
+<h2><code class="docutils literal notranslate"><span class="pre">sc_change.py</span></code><a class="headerlink" href="#sc-change-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.sc_change.ScChange">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.sc_change.</span></span><span class="sig-name descname"><span class="pre">ScChange</span></span><a class="reference internal" href="_modules/entities/sc_change.html#ScChange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_change.ScChange" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘ScChange’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>is_day_sc_change (str): The ‘is_day_sc_change’ column name.</p></li>
+<li><p>last_code_plan (str): The ‘last_code_plan’ column name.</p></li>
+<li><p>code_plan (str): The ‘code_plan’ column name.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>load_raw_data(self, co_id=None): Loads raw data from the ‘ScChange’ data source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.sc_change.ScChange.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/sc_change.html#ScChange.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_change.ScChange.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘ScChange’ data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The company ID. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sc-complement-py">
+<h2><code class="docutils literal notranslate"><span class="pre">sc_complement.py</span></code><a class="headerlink" href="#sc-complement-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.sc_complement.ScComplement">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.sc_complement.</span></span><span class="sig-name descname"><span class="pre">ScComplement</span></span><a class="reference internal" href="_modules/entities/sc_complement.html#ScComplement"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_complement.ScComplement" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘ScComplement’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data source.</p></li>
+<li><p>struct_type (dict): Dictionary containing column names and their corresponding data types.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>load_history_raw_data(self, list_extraction_dates=None): Loads raw data from the ‘ScComplement’ data source for historical data.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.sc_complement.ScComplement.load_history_raw_data">
+<span class="sig-name descname"><span class="pre">load_history_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">list_extraction_dates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/sc_complement.html#ScComplement.load_history_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_complement.ScComplement.load_history_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Loads raw data from the ‘ScComplement’ data source for historical data.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>list_extraction_dates (list, optional): List of extraction dates. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the historical raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="sc-merge-py">
+<h2><code class="docutils literal notranslate"><span class="pre">sc_merge.py</span></code><a class="headerlink" href="#sc-merge-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.sc_merge.ScMerge">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.sc_merge.</span></span><span class="sig-name descname"><span class="pre">ScMerge</span></span><a class="reference internal" href="_modules/entities/sc_merge.html#ScMerge"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_merge.ScMerge" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘ScMerge’ data source.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>path_to_save (str): The path to save the data source.</p></li>
+<li><p>msisdn (str): The ‘msisdn’ column name.</p></li>
+<li><p>date (str): The ‘date’ column name.</p></li>
+<li><p>msisdn_bis (str): The ‘msisdn_bis’ column name.</p></li>
+<li><p>date_bis (str): The ‘date_bis’ column name.</p></li>
+<li><p>msisdn_change (str): The ‘msisdn_change’ column name.</p></li>
+<li><p>date_change (str): The ‘date_change’ column name.</p></li>
+<li><p>is_day_sc_change (str): The ‘is_day_sc_change’ column name.</p></li>
+<li><p>change_index (str): The ‘change_index’ column name.</p></li>
+<li><p>plan_code_before_change (str): The ‘plan_code_before_change’ column name.</p></li>
+<li><p>plan_name_before_change (str): The ‘plan_name_before_change’ column name.</p></li>
+<li><p>origin_code (str): The ‘origin_code’ column name.</p></li>
+<li><p>origin_name (str): The ‘origin_name’ column name.</p></li>
+<li><p>plan_code_after_change (str): The ‘plan_code_after_change’ column name.</p></li>
+<li><p>new_code (str): The ‘new_code’ column name.</p></li>
+<li><p>plan_name_after_change (str): The ‘plan_name_after_change’ column name.</p></li>
+<li><p>new_name (str): The ‘new_name’ column name.</p></li>
+<li><p>plan_code (str): The ‘plan_code’ column name.</p></li>
+<li><p>code_plan (str): The ‘code_plan’ column name.</p></li>
+<li><p>plan_name (str): The ‘plan_name’ column name.</p></li>
+<li><p>plan_tarifaire (str): The ‘plan_tarifaire’ column name.</p></li>
+<li><p>count_sc_change (str): The ‘COUNT_SC_CHANGE’ column name.</p></li>
+<li><p>count_upgrade_voice (str): The ‘COUNT_UPGRADE_VOICE’ column name.</p></li>
+<li><p>count_dowgrade_voice (str): The ‘COUNT_DOWNGRADE_VOICE’ column name.</p></li>
+<li><p>count_stable_voice (str): The ‘COUNT_STABLE_VOICE’ column name.</p></li>
+<li><p>count_upgrade_data (str): The ‘COUNT_UPGRADE_DATA’ column name.</p></li>
+<li><p>count_downgrade_data (str): The ‘COUNT_DOWNGRADE_DATA’ column name.</p></li>
+<li><p>count_stable_data (str): The ‘COUNT_STABLE_DATA’ column name.</p></li>
+<li><p>count_upgrade_price (str): The ‘COUNT_UPGRADE_PRICE’ column name.</p></li>
+<li><p>count_downgrade_price (str): The ‘COUNT_DOWNGRADE_PRICE’ column name.</p></li>
+<li><p>count_stable_price (str): The ‘COUNT_STABLE_PRICE’ column name.</p></li>
+<li><p>voice_hours (str): The ‘voice_hours’ column name.</p></li>
+<li><p>data_gb (str): The ‘data_gb’ column name.</p></li>
+<li><p>amount_ttc (str): The ‘amount_ttc’ column name.</p></li>
+<li><p>temp_id_sc_change (str): The ‘temp_id_sc_change’ column name.</p></li>
+<li><p>recency_latest_sc_change_3m (str): The ‘RECENCY_LATEST_SC_CHANGE_3M’ column name.</p></li>
+<li><p>delta_voice_latest_sc_change_3m (str): The ‘DELTA_VOICE_LATEST_SC_CHANGE_3M’ column name.</p></li>
+<li><p>temp_delta_voice (str): The ‘temp_DELTA_VOICE’ column name.</p></li>
+<li><p>delta_data_latest_sc_change_3m (str): The ‘DELTA_DATA_LATEST_SC_CHANGE_3M’ column name.</p></li>
+<li><p>temp_delta_data (str): The ‘temp_DELTA_DATA’ column name.</p></li>
+<li><p>delta_price_latest_sc_change_3m (str): The ‘DELTA_PRICE_LATEST_SC_CHANGE_3M’ column name.</p></li>
+<li><p>temp_delta_price (str): The ‘temp_DELTA_PRICE’ column name.</p></li>
+<li><p>delta_voice (str): The ‘DELTA_VOICE’ column name.</p></li>
+<li><p>delta_data (str): The ‘DELTA_DATA’ column name.</p></li>
+<li><p>delta_price (str): The ‘DELTA_PRICE’ column name.</p></li>
+<li><p>drop_columns (list): List of columns to be dropped.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>get_start_date(self): Get the start date from the ‘ScChange’ class.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.sc_merge.ScMerge.get_start_date">
+<span class="sig-name descname"><span class="pre">get_start_date</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/sc_merge.html#ScMerge.get_start_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.sc_merge.ScMerge.get_start_date" title="Permalink to this definition">#</a></dt>
+<dd><p>Get the start date from the ‘ScChange’ class.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>datetime.date: The start date.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="tac-py">
+<h2><code class="docutils literal notranslate"><span class="pre">tac.py</span></code><a class="headerlink" href="#tac-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.tac.Tac">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.tac.</span></span><span class="sig-name descname"><span class="pre">Tac</span></span><a class="reference internal" href="_modules/entities/tac.html#Tac"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.tac.Tac" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘Tac’ data source, inheriting from ‘Adm’.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>tac_dict_path (str): The path to the TAC dictionary.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>load_raw_data(self): Load the raw data from the TAC dictionary.</p></li>
+<li><p>load_history_raw_data(self, list_extraction_dates=None): Load the history of raw data from the TAC dictionary.</p></li>
+<li><p>save_parquet(self, df=None, stage=None): Save the DataFrame into a parquet file (not implemented).</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.tac.Tac.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/tac.html#Tac.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.tac.Tac.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Load the raw data from the TAC dictionary.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>pyspark.sql.DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.tac.Tac.load_history_raw_data">
+<span class="sig-name descname"><span class="pre">load_history_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">list_extraction_dates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/tac.html#Tac.load_history_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.tac.Tac.load_history_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Load the history of raw data from the TAC dictionary.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>list_extraction_dates (list, optional): List of extraction dates. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>pyspark.sql.DataFrame: The DataFrame containing the history of raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.tac.Tac.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/tac.html#Tac.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.tac.Tac.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Save the DataFrame into a parquet file (not implemented).</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (pyspark.sql.DataFrame, optional): The DataFrame to be saved. Defaults to None.</p></li>
+<li><p>stage (str, optional): The stage to save the DataFrame. Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="traffic-data-py">
+<h2><code class="docutils literal notranslate"><span class="pre">traffic_data.py</span></code><a class="headerlink" href="#traffic-data-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.traffic_data.TrafficData">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.traffic_data.</span></span><span class="sig-name descname"><span class="pre">TrafficData</span></span><a class="reference internal" href="_modules/entities/traffic_data.html#TrafficData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.traffic_data.TrafficData" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘TrafficData’ data source, inheriting from ‘DataSourceOma’.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data.</p></li>
+<li><p>struct_type (dict): Dictionary defining the schema of the data.</p></li>
+<li><p>msisdn (str): Name of the ‘msisdn’ column in the DataFrame.</p></li>
+<li><p>date (str): Name of the ‘date’ column in the DataFrame.</p></li>
+<li><p>previous_date (str): Name of the ‘previous_date’ column in the DataFrame.</p></li>
+<li><p>msisdn_bis (str): Name of the ‘msisdn_bis’ column in the DataFrame.</p></li>
+<li><p>date_bis (str): Name of the ‘date_bis’ column in the DataFrame.</p></li>
+<li><p>volume_traffic_data (str): Name of the ‘VOLUME_TRAFFIC_DATA’ column in the DataFrame.</p></li>
+<li><p>volume_data (str): Name of the ‘volume_data’ column in the DataFrame.</p></li>
+<li><p>activ_date (str): Name of the ‘ACTIV_date’ column in the DataFrame.</p></li>
+<li><p>days_no_traffic_data (str): Name of the ‘DAYS_NO_TRAFFIC_DATA’ column in the DataFrame.</p></li>
+<li><p>drop_columns (list): List of column names to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>load_raw_data(self, co_id=None): Load the raw data from the traffic data source.</p></li>
+<li><p>save_parquet(self, df, stage): Save the DataFrame into a parquet file.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.traffic_data.TrafficData.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/traffic_data.html#TrafficData.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.traffic_data.TrafficData.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Load the raw data from the traffic data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The co_id to filter the data. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>pyspark.sql.DataFrame: The DataFrame containing the raw data from the traffic data source.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.traffic_data.TrafficData.save_parquet">
+<span class="sig-name descname"><span class="pre">save_parquet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/traffic_data.html#TrafficData.save_parquet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.traffic_data.TrafficData.save_parquet" title="Permalink to this definition">#</a></dt>
+<dd><p>Save the DataFrame into a parquet file.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>df (pyspark.sql.DataFrame): The DataFrame to be saved.</p></li>
+<li><p>stage (str): The stage to save the DataFrame.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="traffic-sms-py">
+<h2><code class="docutils literal notranslate"><span class="pre">traffic_sms.py</span></code><a class="headerlink" href="#traffic-sms-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.traffic_sms.TrafficSms">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.traffic_sms.</span></span><span class="sig-name descname"><span class="pre">TrafficSms</span></span><a class="reference internal" href="_modules/entities/traffic_sms.html#TrafficSms"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.traffic_sms.TrafficSms" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ‘TrafficSms’ data source, inheriting from ‘DataSourceOma’.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the data source.</p></li>
+<li><p>delimiter (str): The delimiter used in the data.</p></li>
+<li><p>struct_type (dict): Dictionary defining the schema of the data.</p></li>
+<li><p>msisdn (str): Name of the ‘msisdn’ column in the DataFrame.</p></li>
+<li><p>date (str): Name of the ‘date’ column in the DataFrame.</p></li>
+<li><p>previous_date (str): Name of the ‘previous_date’ column in the DataFrame.</p></li>
+<li><p>msisdn_bis (str): Name of the ‘msisdn_bis’ column in the DataFrame.</p></li>
+<li><p>date_bis (str): Name of the ‘date_bis’ column in the DataFrame.</p></li>
+<li><p>nbr_out (str): Name of the ‘NBR_OUT’ column in the DataFrame.</p></li>
+<li><p>nbr_in (str): Name of the ‘NBR_IN’ column in the DataFrame.</p></li>
+<li><p>count_traffic_sms_out (str): Name of the ‘COUNT_TRAFFIC_SMS_OUT’ column in the DataFrame.</p></li>
+<li><p>count_traffic_sms_in (str): Name of the ‘COUNT_TRAFFIC_SMS_IN’ column in the DataFrame.</p></li>
+<li><p>days_no_traffic_sms_out (str): Name of the ‘DAYS_NO_TRAFFIC_SMS_OUT’ column in the DataFrame.</p></li>
+<li><p>days_no_traffic_sms_in (str): Name of the ‘DAYS_NO_TRAFFIC_SMS_IN’ column in the DataFrame.</p></li>
+<li><p>activ_date (str): Name of the ‘ACTIV_date’ column in the DataFrame.</p></li>
+<li><p>count_traffic_sms (str): Name of the ‘COUNT_TRAFFIC_SMS’ column in the DataFrame.</p></li>
+<li><p>days_no_traffic_sms (str): Name of the ‘DAYS_NO_TRAFFIC_SMS’ column in the DataFrame.</p></li>
+<li><p>drop_columns (list): List of column names to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>load_raw_data(self, co_id=None): Load the raw data from the traffic SMS data source.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.traffic_sms.TrafficSms.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/traffic_sms.html#TrafficSms.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.traffic_sms.TrafficSms.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Load the raw data from the traffic SMS data source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The co_id to filter the data. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>pyspark.sql.DataFrame: The DataFrame containing the raw data from the traffic SMS data source.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="training-py">
+<h2><code class="docutils literal notranslate"><span class="pre">training.py</span></code><a class="headerlink" href="#training-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.training.Training">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.training.</span></span><span class="sig-name descname"><span class="pre">Training</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">type_yoxo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/training.html#Training"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.training.Training" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing an Training.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>date (str): The date attribute name.</p></li>
+<li><p>type_offer (str): The type of the offer, set to ‘regular’ by default.</p></li>
+<li><p>name (str): The name of the offer training set, created using the type of the offer and the current date.</p></li>
+<li><p>path_to_save (str): The path to save the offer training set.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self, type_yoxo=False): Constructor method to initialize the Offer instance.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="voice-in-out-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_in_out.py</span></code><a class="headerlink" href="#voice-in-out-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.voice_in_out.VoiceInOut">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.voice_in_out.</span></span><span class="sig-name descname"><span class="pre">VoiceInOut</span></span><a class="reference internal" href="_modules/entities/voice_in_out.html#VoiceInOut"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_in_out.VoiceInOut" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing Voice In/Out traffic data.</p>
+<dl>
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the voice in/out traffic data entity.</p></li>
+<li><p>msisdn (str): The attribute name for the MSISDN (Mobile Subscriber Integrated Services Digital Network) number.</p></li>
+<li><p>date (str): The attribute name for the date.</p></li>
+<li><p>msisdn_in (str): The attribute name for the incoming MSISDN number.</p></li>
+<li><p>date_in (str): The attribute name for the incoming date.</p></li>
+<li><p>year (str): The attribute name for the year.</p></li>
+<li><p>day (str): The attribute name for the day.</p></li>
+<li><p>month (str): The attribute name for the month.</p></li>
+<li><p>year_in (str): The attribute name for the incoming year.</p></li>
+<li><p>day_in (str): The attribute name for the incoming day.</p></li>
+<li><p>month_in (str): The attribute name for the incoming month.</p></li>
+<li><p>activ_date (str): The attribute name for the activation date.</p></li>
+<li><p>count_traffic_voice (str): The attribute name for the count of voice traffic.</p></li>
+<li><p>dur_traffic_voice (str): The attribute name for the duration of voice traffic.</p></li>
+<li><p>days_no_traffic_voice (str): The attribute name for the number of days without voice traffic.</p></li>
+<li><p>drop_columns (list): A list of columns to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self): Constructor method to initialize the VoiceInOut instance.</p></li>
+</ul>
+<p>load_previous_stage(self, stage): Method to load data from the previous stage.</p>
+</dd>
+<dt>Example:</dt><dd><p># Create a VoiceInOut instance
+voice_in_out = VoiceInOut()</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.voice_in_out.VoiceInOut.load_previous_stage">
+<span class="sig-name descname"><span class="pre">load_previous_stage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stage</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/voice_in_out.html#VoiceInOut.load_previous_stage"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_in_out.VoiceInOut.load_previous_stage" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to load data from the previous stage.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>stage (str): The name of the previous stage.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the data from the previous stage.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="voice-in-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_in.py</span></code><a class="headerlink" href="#voice-in-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.voice_in.VoiceIn">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.voice_in.</span></span><span class="sig-name descname"><span class="pre">VoiceIn</span></span><a class="reference internal" href="_modules/entities/voice_in.html#VoiceIn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_in.VoiceIn" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing Voice In traffic data.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the voice in traffic data entity.</p></li>
+<li><p>delimiter (str): The delimiter used in the data.</p></li>
+<li><p>struct_type (dict): The dictionary representing the data structure with attribute names and data types.</p></li>
+<li><p>msisdn (str): The attribute name for the MSISDN (Mobile Subscriber Integrated Services Digital Network) number.</p></li>
+<li><p>date (str): The attribute name for the date.</p></li>
+<li><p>previous_date (str): The attribute name for the previous date.</p></li>
+<li><p>msisdn_bis (str): The attribute name for the additional MSISDN number.</p></li>
+<li><p>date_bis (str): The attribute name for the additional date.</p></li>
+<li><p>count_traffic_voice_in (str): The attribute name for the count of voice in traffic.</p></li>
+<li><p>dur_traffic_voice_in (str): The attribute name for the duration of voice in traffic.</p></li>
+<li><p>days_no_traffic_voice_in (str): The attribute name for the number of days without voice in traffic.</p></li>
+<li><p>activ_date (str): The attribute name for the activation date.</p></li>
+<li><p>columns_count (list): A list of attribute names for traffic count columns.</p></li>
+<li><p>columns_dur (list): A list of attribute names for traffic duration columns.</p></li>
+<li><p>drop_columns (list): A list of columns to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self): Constructor method to initialize the VoiceIn instance.</p></li>
+<li><p>load_raw_data(self, co_id=None): Method to load raw data from the source.</p></li>
+</ul>
+</dd>
+<dt>Example:</dt><dd><p># Create a VoiceIn instance
+voice_in = VoiceIn()</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.voice_in.VoiceIn.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/voice_in.html#VoiceIn.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_in.VoiceIn.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to load raw data from the source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><ul class="simple">
+<li><p>co_id (int, optional): The co_id value. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt>Returns:</dt><dd><ul class="simple">
+<li><p>DataFrame: The DataFrame containing the raw data.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="voice-out-py">
+<h2><code class="docutils literal notranslate"><span class="pre">voice_out.py</span></code><a class="headerlink" href="#voice-out-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="entities.voice_out.VoiceOut">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">entities.voice_out.</span></span><span class="sig-name descname"><span class="pre">VoiceOut</span></span><a class="reference internal" href="_modules/entities/voice_out.html#VoiceOut"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_out.VoiceOut" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing Voice Out traffic data.</p>
+<dl class="simple">
+<dt>Attributes:</dt><dd><ul class="simple">
+<li><p>name (str): The name of the voice out traffic data entity.</p></li>
+<li><p>delimiter (str): The delimiter used in the data.</p></li>
+<li><p>struct_type (dict): The dictionary representing the data structure with attribute names and data types.</p></li>
+<li><p>msisdn (str): The attribute name for the MSISDN (Mobile Subscriber Integrated Services Digital Network) number.</p></li>
+<li><p>date (str): The attribute name for the date.</p></li>
+<li><p>msisdn_bis (str): The attribute name for the additional MSISDN number.</p></li>
+<li><p>date_bis (str): The attribute name for the additional date.</p></li>
+<li><p>columns_count (list): A list of attribute names for traffic count columns.</p></li>
+<li><p>columns_dur (list): A list of attribute names for traffic duration columns.</p></li>
+<li><p>count_traffic_voice_out (str): The attribute name for the count of voice out traffic.</p></li>
+<li><p>dur_traffic_voice_out (str): The attribute name for the duration of voice out traffic.</p></li>
+<li><p>days_no_traffic_voice_out (str): The attribute name for the number of days without voice out traffic.</p></li>
+<li><p>activ_date (str): The attribute name for the activation date.</p></li>
+<li><p>drop_columns (list): A list of columns to be dropped from the DataFrame.</p></li>
+</ul>
+</dd>
+<dt>Methods:</dt><dd><ul class="simple">
+<li><p>__init__(self): Constructor method to initialize the VoiceOut instance.</p></li>
+<li><p>load_raw_data(self, co_id=None): Method to load raw data from the source.</p></li>
+</ul>
+</dd>
+<dt>Example:</dt><dd><p># Create a VoiceOut instance
+voice_out = VoiceOut()</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="entities.voice_out.VoiceOut.load_raw_data">
+<span class="sig-name descname"><span class="pre">load_raw_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">co_id</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/entities/voice_out.html#VoiceOut.load_raw_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#entities.voice_out.VoiceOut.load_raw_data" title="Permalink to this definition">#</a></dt>
+<dd><p>Method to load raw data from the source.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>co_id (int, optional): The co_id value. Defaults to None.</p>
+</dd>
+<dt>Returns:</dt><dd><p>DataFrame: The DataFrame containing the raw data.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="Pipelines%20Module.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Pipelines Module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="Data%20Preparation%20Module.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Data Preparation Module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Entities Module</a><ul>
+<li><a class="reference internal" href="#msisdn-base-py"><code class="docutils literal notranslate"><span class="pre">msisdn_base.py</span></code></a></li>
+<li><a class="reference internal" href="#adm-py"><code class="docutils literal notranslate"><span class="pre">adm.py</span></code></a></li>
+<li><a class="reference internal" href="#billing-info-py"><code class="docutils literal notranslate"><span class="pre">billing_info.py</span></code></a></li>
+<li><a class="reference internal" href="#cg-tg-py"><code class="docutils literal notranslate"><span class="pre">cg_tg.py</span></code></a></li>
+<li><a class="reference internal" href="#complaints-py"><code class="docutils literal notranslate"><span class="pre">complaints.py</span></code></a></li>
+<li><a class="reference internal" href="#feature-store-py"><code class="docutils literal notranslate"><span class="pre">feature_store.py</span></code></a></li>
+<li><a class="reference internal" href="#history-change-msisdn-py"><code class="docutils literal notranslate"><span class="pre">history_change_msisdn.py</span></code></a></li>
+<li><a class="reference internal" href="#model-py"><code class="docutils literal notranslate"><span class="pre">model.py</span></code></a></li>
+<li><a class="reference internal" href="#offer-py"><code class="docutils literal notranslate"><span class="pre">offer.py</span></code></a></li>
+<li><a class="reference internal" href="#prediction-py"><code class="docutils literal notranslate"><span class="pre">prediction.py</span></code></a></li>
+<li><a class="reference internal" href="#refill-py"><code class="docutils literal notranslate"><span class="pre">refill.py</span></code></a></li>
+<li><a class="reference internal" href="#sc-change-py"><code class="docutils literal notranslate"><span class="pre">sc_change.py</span></code></a></li>
+<li><a class="reference internal" href="#sc-complement-py"><code class="docutils literal notranslate"><span class="pre">sc_complement.py</span></code></a></li>
+<li><a class="reference internal" href="#sc-merge-py"><code class="docutils literal notranslate"><span class="pre">sc_merge.py</span></code></a></li>
+<li><a class="reference internal" href="#tac-py"><code class="docutils literal notranslate"><span class="pre">tac.py</span></code></a></li>
+<li><a class="reference internal" href="#traffic-data-py"><code class="docutils literal notranslate"><span class="pre">traffic_data.py</span></code></a></li>
+<li><a class="reference internal" href="#traffic-sms-py"><code class="docutils literal notranslate"><span class="pre">traffic_sms.py</span></code></a></li>
+<li><a class="reference internal" href="#training-py"><code class="docutils literal notranslate"><span class="pre">training.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-in-out-py"><code class="docutils literal notranslate"><span class="pre">voice_in_out.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-in-py"><code class="docutils literal notranslate"><span class="pre">voice_in.py</span></code></a></li>
+<li><a class="reference internal" href="#voice-out-py"><code class="docutils literal notranslate"><span class="pre">voice_out.py</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/scripts/furo.js"></script>
+    <script src="_static/js/hoverxref.js"></script>
+    <script src="_static/js/tooltipster.bundle.min.js"></script>
+    <script src="_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

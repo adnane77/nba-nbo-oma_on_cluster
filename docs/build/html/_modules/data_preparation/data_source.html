@@ -1,0 +1,907 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>data_preparation.data_source - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Overview.html">Project Overview</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Source%20Code.html">Source Code</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Common%20Module.html">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Entities%20Module.html">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../Stages%20Module.html">Stages Module</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Extraction%20Stage.html">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <h1>Source code for data_preparation.data_source</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span> <span class="nn">common.utils</span> <span class="kn">import</span> <span class="n">Utils</span>
+<span class="kn">from</span> <span class="nn">pyspark.sql.types</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span> <span class="nn">common.hardcoded</span> <span class="kn">import</span> <span class="n">Environment</span>
+<span class="kn">import</span> <span class="nn">datetime</span>
+<span class="kn">import</span> <span class="nn">gcsfs</span>
+<span class="kn">from</span> <span class="nn">dateutil.rrule</span> <span class="kn">import</span> <span class="n">rrule</span><span class="p">,</span> <span class="n">MONTHLY</span>
+<span class="kn">from</span> <span class="nn">dateutil.relativedelta</span> <span class="kn">import</span> <span class="n">relativedelta</span>
+<span class="kn">from</span> <span class="nn">pyspark.sql</span> <span class="kn">import</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span>
+<span class="kn">import</span> <span class="nn">re</span>
+<span class="kn">from</span> <span class="nn">google.cloud</span> <span class="kn">import</span> <span class="n">storage</span>
+<div class="viewcode-block" id="DataSource"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource">[docs]</a><span class="k">class</span> <span class="nc">DataSource</span><span class="p">():</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A class to handle loading and saving data from various stages in the pipeline.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        - name (str): The name of the data source.</span>
+<span class="sd">        - stage_load_dict (dict): A dictionary mapping stage names to input paths for loading data.</span>
+<span class="sd">        - stage_save_dict (dict): A dictionary mapping stage names to output paths for saving data.</span>
+<span class="sd">        - interval_features (int): The interval for features, used to get paths for loading parquet data.</span>
+<span class="sd">        - end_date (datetime.date): The end date for data extraction.</span>
+<span class="sd">        - interval_features (int): The interval for features, used to get paths for loading parquet data.</span>
+<span class="sd">        - start_date (datetime.date): The start date for data extraction.</span>
+
+<span class="sd">    Methods:</span>
+<span class="sd">        - set_start_date(x): Set the start date for data extraction.</span>
+<span class="sd">        - get_path(stage, entity_name=None): Get the path for loading data based on the stage and entity name.</span>
+<span class="sd">        - get_range_path(input_path, start_date=None, end_date=None, duration=None): Get a list of paths for loading data within a date range.</span>
+<span class="sd">        - load_raw_data(stage): Load raw data from the specified stage and return as a DataFrame.</span>
+<span class="sd">        - load_parquet(stage): Load parquet data from the specified stage and return as a DataFrame.</span>
+<span class="sd">        - save_partition_by_date(df, output_path, saving_type, date_column=None, saving_mode=&#39;append&#39;): Save DataFrame partitioned by date in parquet format.</span>
+<span class="sd">        - save_csv(df, stage, date_column=None, saving_mode=&#39;append&#39;): Save DataFrame as CSV partitioned by date.</span>
+<span class="sd">        - save_init(df, stage, date_column=None, saving_mode=&#39;overwrite&#39;): Save initial DataFrame partitioned by date in parquet format.</span>
+<span class="sd">        - save_parquet(df, stage, saving_mode=&#39;append&#39;, min_date=None): Save DataFrame as parquet partitioned by date with optional filtering.</span>
+<span class="sd">        - load_previous_stage(stage): Load the output of the previous stage.</span>
+<span class="sd">        - load_previous_stage_init(stage): Load the output of the previous stage with historical data.</span>
+<span class="sd">        - load_history(stage=None, entity_path=None, year=None): Load historical data from a specific stage for a given year or entity path.</span>
+<span class="sd">        - load_by_day(date_load, stage=None, entity_name=None, entity_path=None): Load data for a specific day.</span>
+<span class="sd">        - load_by_month(date_load, stage=None, entity_path=None): Load data for a specific month.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">&#39;data_source&#39;</span>
+    
+    <span class="n">stage_load_dict</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">raw_data_path</span><span class="p">,</span>
+        <span class="s1">&#39;feature_extraction&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">preprocessing_path</span><span class="p">,</span>
+        <span class="s1">&#39;feature_engineering&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">feat_eng_path</span><span class="p">,</span>
+        <span class="s1">&#39;merge_features&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">merge_features_path</span><span class="p">,</span>
+        <span class="s1">&#39;training&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">training_path</span><span class="p">,</span>
+        <span class="s1">&#39;cg-tg&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">cg_tg_path</span><span class="p">,</span>
+        <span class="s1">&#39;prediction&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">merge_features_path</span>
+    <span class="p">}</span>
+    
+    <span class="n">stage_save_dict</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">preprocessing_path</span><span class="p">,</span>
+        <span class="s1">&#39;feature_extraction&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">feat_eng_path</span><span class="p">,</span>
+        <span class="s1">&#39;postprocessing&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">merge_features_path</span><span class="p">,</span>
+        <span class="s1">&#39;training&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">training_path</span><span class="p">,</span>    
+        <span class="s1">&#39;cg-tg&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">cg_tg_path</span><span class="p">,</span>
+        <span class="s1">&#39;prediction&#39;</span><span class="p">:</span><span class="n">Environment</span><span class="o">.</span><span class="n">churn_campaign</span>
+    <span class="p">}</span>
+    
+    <span class="n">interval_features</span> <span class="o">=</span> <span class="mi">100</span>
+    
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Initializes the DataSource class.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">Environment</span><span class="o">.</span><span class="n">extraction_end_date</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">interval_features</span> <span class="o">=</span> <span class="mi">100</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+        <span class="c1"># TODO create entity.interval_features ???</span>
+
+<div class="viewcode-block" id="DataSource.set_start_date"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.set_start_date">[docs]</a>    <span class="k">def</span> <span class="nf">set_start_date</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">x</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Set the start date for data extraction.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x (datetime.date): The start date.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span> <span class="n">x</span></div>
+
+<div class="viewcode-block" id="DataSource.get_path"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.get_path">[docs]</a>    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="n">entity_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the path for loading data based on the stage and entity name.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - entity_name (str, optional): The entity name. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - str: The path for loading data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="n">folder_path</span> <span class="o">=</span> <span class="n">DataSource</span><span class="o">.</span><span class="n">stage_load_dict</span><span class="p">[</span><span class="n">stage</span><span class="p">]</span>
+
+        <span class="k">if</span> <span class="n">entity_name</span><span class="p">:</span> 
+            <span class="n">entity_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">folder_path</span><span class="p">,</span><span class="n">entity_name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">entity_path</span> <span class="o">=</span> <span class="n">folder_path</span>
+        
+        <span class="k">return</span> <span class="n">entity_path</span></div>
+
+<div class="viewcode-block" id="DataSource.get_range_path"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.get_range_path">[docs]</a>    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">get_range_path</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span><span class="n">start_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end_date</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">duration</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get a list of paths for loading data within a date range.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - input_path (str): The input path.</span>
+<span class="sd">            - start_date (datetime.date, optional): The start date of the date range. Defaults to None.</span>
+<span class="sd">            - end_date (datetime.date, optional): The end date of the date range. Defaults to None.</span>
+<span class="sd">            - duration (int, optional): The duration of the date range in days. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            list: A list of paths within the specified date range.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO add var for format of year month day ???</span>
+        <span class="c1"># create tab with datetime object per month inside interval</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">start_date</span><span class="p">:</span>
+            <span class="n">start_date</span> <span class="o">=</span> <span class="n">end_date</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">end_date</span><span class="p">:</span>
+            <span class="n">end_date</span> <span class="o">=</span> <span class="n">start_date</span> <span class="o">+</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span>
+            
+        <span class="n">dates</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="n">dt</span>
+            <span class="k">for</span> <span class="n">dt</span> <span class="ow">in</span> <span class="n">rrule</span><span class="p">(</span>
+                <span class="n">MONTHLY</span><span class="p">,</span>
+                <span class="n">dtstart</span><span class="o">=</span><span class="n">start_date</span><span class="p">,</span>
+                <span class="n">until</span><span class="o">=</span><span class="n">end_date</span> <span class="o">+</span> <span class="n">relativedelta</span><span class="p">(</span><span class="n">months</span><span class="o">=+</span><span class="mi">1</span><span class="p">),</span>
+                <span class="n">bymonthday</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="p">]</span>
+        <span class="c1"># create dicts by years as keys then dict with month inside interval as keys</span>
+        <span class="n">year_months</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="n">k</span><span class="p">:</span> <span class="p">{</span><span class="n">i</span><span class="p">:</span> <span class="p">[]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">month</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dates</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">year</span> <span class="o">==</span> <span class="n">k</span><span class="p">]}</span>
+            <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">year</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">dates</span><span class="p">]</span>
+        <span class="p">}</span>
+        
+        <span class="c1"># fill dictionary wiht related days</span>
+        <span class="k">while</span> <span class="n">start_date</span> <span class="o">&lt;=</span> <span class="n">end_date</span><span class="p">:</span>
+            <span class="n">year_months</span><span class="p">[</span><span class="n">start_date</span><span class="o">.</span><span class="n">year</span><span class="p">][</span><span class="n">start_date</span><span class="o">.</span><span class="n">month</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">start_date</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+            <span class="n">start_date</span> <span class="o">+=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">interval_paths</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">year</span><span class="p">,</span> <span class="n">months_days</span> <span class="ow">in</span> <span class="n">year_months</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">month</span><span class="p">,</span> <span class="n">days</span> <span class="ow">in</span> <span class="n">months_days</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="n">days_len</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">days</span><span class="p">)</span>
+                <span class="n">days</span> <span class="o">=</span> <span class="s2">&quot;{&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">days</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">&quot;[]&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;}&quot;</span>
+                <span class="n">path_</span> <span class="o">=</span> <span class="s1">&#39;year=</span><span class="si">{}</span><span class="s1">/month=</span><span class="si">{}</span><span class="s1">/day=</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">days_len</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">interval_paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">path_</span><span class="p">)</span>
+
+        <span class="n">interval_paths</span> <span class="o">=</span>  <span class="p">[</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span><span class="n">path_</span><span class="p">)</span> <span class="k">for</span> <span class="n">path_</span> <span class="ow">in</span> <span class="n">interval_paths</span><span class="p">]</span>
+        
+        <span class="k">return</span> <span class="n">interval_paths</span></div>
+
+
+<div class="viewcode-block" id="DataSource.load_raw_data"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.load_raw_data">[docs]</a>    <span class="k">def</span> <span class="nf">load_raw_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load raw data from the specified stage and return as a DataFrame.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The stage name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the raw data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="o">*</span><span class="n">paths</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">df</span></div>
+
+<div class="viewcode-block" id="DataSource.load_parquet"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.load_parquet">[docs]</a>    <span class="k">def</span> <span class="nf">load_parquet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load parquet data from the specified stage and return as a DataFrame.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The stage name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the parquet data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>        
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="o">*</span><span class="n">paths</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">df</span></div>
+
+    <span class="k">def</span> <span class="nf">load_sql</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+<div class="viewcode-block" id="DataSource.save_partition_by_date"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.save_partition_by_date">[docs]</a>    <span class="k">def</span> <span class="nf">save_partition_by_date</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">output_path</span><span class="p">,</span><span class="n">saving_type</span><span class="p">,</span><span class="n">date_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;append&#39;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save DataFrame partitioned by date in parquet format.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">            - output_path (str): The GCP path for saving the data.</span>
+<span class="sd">            - date_column (str, optional): The date column inside the DataFrame. Defaults to None.</span>
+<span class="sd">            - saving_type (str): The format to be saved (e.g., &#39;csv&#39; or &#39;parquet&#39;).</span>
+<span class="sd">            - saving_mode (str, optional): The saving mode. Defaults to &#39;append&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">accepted_mode</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;append&#39;</span><span class="p">,</span><span class="s1">&#39;overwrite&#39;</span><span class="p">]</span>
+        
+        <span class="k">if</span> <span class="n">saving_mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">accepted_mode</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Saving is not accepted, authorize saving mode </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">accepted_mode</span><span class="p">))</span>    
+        
+        <span class="k">if</span> <span class="n">saving_mode</span> <span class="o">==</span> <span class="s1">&#39;overwrite&#39;</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Mode overwrite used&#39;</span><span class="p">)</span>
+            <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">conf</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">&quot;spark.sql.sources.partitionOverwriteMode&quot;</span><span class="p">,</span><span class="s2">&quot;dynamic&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># TODO add check if end_date (or start_date) in date saved in output_path/year.max_date/  </span>
+        
+        <span class="k">if</span> <span class="n">date_column</span><span class="p">:</span>
+            <span class="c1"># create dates columns to parition the storage based on them</span>
+            <span class="k">if</span> <span class="s2">&quot;year&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">year</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">date_column</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="s2">&quot;month&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">&quot;month&quot;</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">month</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">date_column</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="s2">&quot;day&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>            
+                <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">&quot;day&quot;</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">dayofmonth</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">date_column</span><span class="p">)))</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">saving_type</span><span class="p">)</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="n">saving_mode</span><span class="p">)</span><span class="o">.</span><span class="n">partitionBy</span><span class="p">(</span><span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;month&quot;</span><span class="p">,</span> <span class="s2">&quot;day&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">&quot;path&quot;</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">df</span><span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">mode</span><span class="p">(</span><span class="n">saving_mode</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">saving_type</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span></div>
+
+<div class="viewcode-block" id="DataSource.save_csv"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.save_csv">[docs]</a>    <span class="k">def</span> <span class="nf">save_csv</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">date_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;append&#39;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save DataFrame as CSV partitioned by date.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - date_column (str, optional): The date column inside the DataFrame. Defaults to None.</span>
+<span class="sd">            - saving_mode (str, optional): The saving mode. Defaults to &#39;append&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_save_dict</span><span class="p">[</span><span class="n">stage</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_partition_by_date</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">output_path</span><span class="p">,</span><span class="s1">&#39;csv&#39;</span><span class="p">,</span><span class="n">date_column</span><span class="p">,</span><span class="n">saving_mode</span><span class="p">)</span></div>
+        
+<div class="viewcode-block" id="DataSource.save_init"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.save_init">[docs]</a>    <span class="k">def</span> <span class="nf">save_init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">date_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;overwrite&#39;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save initial DataFrame partitioned by date in parquet format.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - date_column (str, optional): The date column inside the DataFrame. Defaults to None.</span>
+<span class="sd">            - saving_mode (str, optional): The saving mode. Defaults to &#39;overwrite&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_save_dict</span><span class="p">[</span><span class="n">stage</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_partition_by_date</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">output_path</span><span class="p">,</span><span class="s1">&#39;parquet&#39;</span><span class="p">,</span><span class="n">date_column</span><span class="p">,</span><span class="n">saving_mode</span><span class="p">)</span></div>
+
+        
+<div class="viewcode-block" id="DataSource.save_parquet"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSource.save_parquet">[docs]</a>    <span class="k">def</span> <span class="nf">save_parquet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;append&#39;</span><span class="p">,</span><span class="n">min_date</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save DataFrame as parquet partitioned by date with optional filtering.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">           - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">           - stage (str): The stage name.</span>
+<span class="sd">           - saving_mode (str, optional): The saving mode. Defaults to &#39;append&#39;.</span>
+<span class="sd">           - min_date (datetime.date, optional): The minimum date for filtering the data. Defaults to None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="n">min_date</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Filtering by start date&#39;</span><span class="p">)</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">)</span><span class="o">&gt;</span><span class="n">min_date</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Saving only new data&#39;</span><span class="p">)</span>
+        
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_init</span><span class="p">(</span><span class="n">df</span><span class="o">=</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">,</span><span class="n">date_column</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="n">saving_mode</span><span class="p">)</span>
+        <span class="c1"># self.save_init(df,stage,self.date,saving_mode)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Table </span><span class="si">{}</span><span class="s1"> saved at stage : </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="n">stage</span><span class="p">))</span>    </div>
+        
+    <span class="k">def</span> <span class="nf">save_sql</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span></div>
+
+<div class="viewcode-block" id="DataSourceOma"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma">[docs]</a><span class="k">class</span> <span class="nc">DataSourceOma</span><span class="p">(</span><span class="n">DataSource</span><span class="p">):</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    A custom DataSource class specific to the OMA project.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        - co_id (str): The column name representing the company ID.</span>
+<span class="sd">        - drop_columns (list or None): The list of column names to drop from the data (if applicable).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">co_id</span> <span class="o">=</span> <span class="s1">&#39;co_id&#39;</span>
+    <span class="n">drop_columns</span> <span class="o">=</span> <span class="kc">None</span>
+    
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="sd">&quot;&quot;&quot;Initialize the DataSourceOma instance.&quot;&quot;&quot;</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+    
+<div class="viewcode-block" id="DataSourceOma.get_last_table_extract"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.get_last_table_extract">[docs]</a>    <span class="k">def</span> <span class="nf">get_last_table_extract</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Get the name of the last uploaded file for the associated raw data folder using the naming convention.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            - ValueError: Raised when there is more than one file matching the extraction date.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - str: The name of the last extracted file.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">input_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">Environment</span><span class="o">.</span><span class="n">raw_data_path</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="c1"># get list of file in this folder who match extraction_date</span>
+        <span class="n">extraction_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_convention_date</span><span class="p">()</span>
+        <span class="n">fs</span> <span class="o">=</span> <span class="n">gcsfs</span><span class="o">.</span><span class="n">GCSFileSystem</span><span class="p">()</span>
+        <span class="n">list_match</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">fs</span><span class="o">.</span><span class="n">ls</span><span class="p">(</span><span class="n">input_path</span><span class="p">)</span> <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">extraction_date</span><span class="p">,</span><span class="n">i</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span> <span class="ow">is</span> <span class="kc">True</span> <span class="p">]</span>
+
+        <span class="c1"># TODO add condition to split with tab to get date end extraction date </span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_match</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Too many files matching extraction date - Resolve issue for table </span><span class="si">{}</span><span class="s1"> with following files : </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span><span class="n">list_match</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">list_match</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;No files matching with date </span><span class="si">{}</span><span class="s1"> for table </span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">list_match</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="DataSourceOma.get_extraction_dates"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.get_extraction_dates">[docs]</a>    <span class="k">def</span> <span class="nf">get_extraction_dates</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Retrieve all extraction dates of the concerned entity from the raw_data bucket.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - list: A list of extraction dates as datetime objects.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">storage_client</span> <span class="o">=</span> <span class="n">storage</span><span class="o">.</span><span class="n">Client</span><span class="p">()</span>
+        <span class="n">bucket</span> <span class="o">=</span><span class="n">storage_client</span><span class="o">.</span><span class="n">get_bucket</span><span class="p">(</span><span class="n">Environment</span><span class="o">.</span><span class="n">raw_data_path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="mi">2</span><span class="p">])</span>
+
+        <span class="n">blobs</span> <span class="o">=</span> <span class="n">bucket</span><span class="o">.</span><span class="n">list_blobs</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="n">date_format</span> <span class="o">=</span> <span class="s1">&#39;%Y%m</span><span class="si">%d</span><span class="s1">&#39;</span>
+        <span class="n">list_end_date</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">blob</span> <span class="ow">in</span> <span class="n">blobs</span><span class="p">:</span>
+            <span class="n">date_string</span> <span class="o">=</span> <span class="n">blob</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">list_end_date</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">date_string</span><span class="p">,</span> <span class="n">date_format</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">())</span>
+
+        <span class="k">return</span> <span class="n">list_end_date</span></div>
+
+<div class="viewcode-block" id="DataSourceOma.get_convention_date"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.get_convention_date">[docs]</a>    <span class="k">def</span> <span class="nf">get_convention_date</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Define the extraction date of a new uploaded file based on the end_date using the naming convention.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - str: The extraction date of the new uploaded file as a string.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO create interval_extraction date instead of one date ????</span>
+        <span class="c1"># TODO define extraction data as today - 1</span>
+        <span class="n">extract_day</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">day</span>
+        <span class="n">extract_month</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">month</span>
+        <span class="n">extract_year</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="o">.</span><span class="n">year</span>
+        
+        <span class="c1"># add 0 if days are inferior than 10 same for months</span>
+        <span class="k">if</span> <span class="n">extract_day</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span> <span class="n">extract_day</span> <span class="o">=</span> <span class="s1">&#39;0</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">extract_day</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">extract_month</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span> <span class="n">extract_month</span> <span class="o">=</span> <span class="s1">&#39;0</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">extract_month</span><span class="p">)</span>
+        <span class="n">extraction_date</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}{}{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">extract_year</span><span class="p">,</span><span class="n">extract_month</span><span class="p">,</span><span class="n">extract_day</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">extraction_date</span></div>
+    
+
+    
+<div class="viewcode-block" id="DataSourceOma.get_table_schema"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.get_table_schema">[docs]</a>    <span class="k">def</span> <span class="nf">get_table_schema</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">struct_type</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Retrieve the schema of the table as a StructType list of columns.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            struct_type (dict): A dictionary representing the struct type information for the table.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            pyspark.sql.types.StructType: The schema of the table.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="c1"># Added to resolve co_id column not inside of any data source before this date</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">&lt;</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">3</span><span class="p">):</span>
+            <span class="n">struct_type</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">struct_type</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span><span class="bp">self</span><span class="o">.</span><span class="n">co_id</span><span class="p">}</span>
+
+        <span class="n">table_schema</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">StructField</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span><span class="n">values</span><span class="p">)</span> <span class="k">for</span> <span class="n">keys</span><span class="p">,</span><span class="n">values</span> <span class="ow">in</span> <span class="n">struct_type</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+        <span class="p">)</span>        
+        <span class="k">return</span> <span class="n">table_schema</span></div>
+
+    <span class="c1"># TODO add drop option ??    </span>
+    <span class="c1"># previous date as bool and use self.previous date ??</span>
+<div class="viewcode-block" id="DataSourceOma.correct_date_format"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.correct_date_format">[docs]</a>    <span class="k">def</span> <span class="nf">correct_date_format</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">previous_date</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Update the format of date columns as datetime Spark columns.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to update.</span>
+<span class="sd">            - previous_date (str, optional): The previous name of the date column. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame with corrected date formats.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        
+        <span class="k">if</span> <span class="n">previous_date</span><span class="p">:</span>
+            <span class="n">drop_column</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">previous_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">date</span>
+            <span class="n">drop_column</span> <span class="o">=</span> <span class="kc">False</span>
+        
+        <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">date</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">to_date</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">previous_date</span><span class="p">),</span><span class="s1">&#39;dd-MM-yyyy&#39;</span><span class="p">))</span>
+        
+        <span class="k">if</span> <span class="n">drop_column</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="n">previous_date</span><span class="p">))</span>
+        
+        <span class="k">return</span> <span class="n">df</span>  </div>
+
+<div class="viewcode-block" id="DataSourceOma.load_raw_data"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_raw_data">[docs]</a>    <span class="k">def</span> <span class="nf">load_raw_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">encoding_type</span><span class="o">=</span><span class="s1">&#39;latin1&#39;</span><span class="p">,</span><span class="n">co_id</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load raw data from the data source.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - encoding_type (str, optional): The encoding type. Defaults to &#39;latin1&#39;.</span>
+<span class="sd">            - co_id (str, optional): The co_id column. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the raw data of the last extraction.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO add encoding as a variable self.encoding</span>
+        <span class="n">stage</span> <span class="o">=</span> <span class="s1">&#39;preprocessing&#39;</span>
+        <span class="n">input_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">table_schema</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_table_schema</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">struct_type</span><span class="p">)</span>
+        <span class="n">last_file</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_last_table_extract</span><span class="p">()</span>
+        <span class="n">input_path</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">.csv&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span><span class="n">last_file</span><span class="p">)]</span>
+
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s1">&#39;header&#39;</span><span class="p">,</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s1">&#39;delimiter&#39;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">delimiter</span><span class="p">)</span><span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s1">&#39;encoding&#39;</span><span class="p">,</span><span class="n">encoding_type</span><span class="p">)</span><span class="o">.</span><span class="n">schema</span><span class="p">(</span><span class="n">table_schema</span><span class="p">)</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="o">*</span><span class="n">input_path</span><span class="p">)</span>
+
+        
+        <span class="c1"># TODO update schema of table after reading it and after droping co_id == drop co_id of schema of table </span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">co_id</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">co_id</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">co_id</span><span class="p">)</span> 
+        
+        <span class="k">return</span> <span class="n">df</span></div>
+        
+<div class="viewcode-block" id="DataSourceOma.load_history_raw_data"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_history_raw_data">[docs]</a>    <span class="k">def</span> <span class="nf">load_history_raw_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">list_extraction_dates</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load historical raw data for the entity.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - list_extraction_dates (list, optional): A list of extraction dates. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the historical raw data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># retrieve all extraction date of entity concerned </span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">list_extraction_dates</span><span class="p">:</span>
+            <span class="n">list_extraction_dates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_extraction_dates</span><span class="p">()</span>
+
+        <span class="c1"># load df by extraction dates</span>
+        <span class="n">df_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">extraction_date</span> <span class="ow">in</span> <span class="n">list_extraction_dates</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">extraction_date</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">extraction_date</span>
+            <span class="n">df</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_raw_data</span><span class="p">()</span>
+            <span class="n">df_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+        <span class="c1"># merge all df together        </span>
+        <span class="n">df_history</span> <span class="o">=</span> <span class="n">df_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">df_list</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+            <span class="n">df_history</span> <span class="o">=</span> <span class="n">df_history</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+        <span class="c1"># update dates</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start_date</span> <span class="o">=</span> <span class="n">list_extraction_dates</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end_date</span> <span class="o">=</span> <span class="n">list_extraction_dates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">df_history</span></div>
+        
+<div class="viewcode-block" id="DataSourceOma.load_parquet"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_parquet">[docs]</a>    <span class="k">def</span> <span class="nf">load_parquet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">interval</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load parquet data for the specified stage and interval.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str, optional): The stage name. Defaults to None.</span>
+<span class="sd">            - interval (str, optional): The interval duration. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the parquet data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stage</span><span class="p">:</span>
+            <span class="n">stage</span> <span class="o">=</span> <span class="s1">&#39;feature_extraction&#39;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">interval</span><span class="p">:</span>
+            <span class="n">interval</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">interval_features</span>
+            
+        <span class="n">entity_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        
+            
+        <span class="nb">print</span><span class="p">(</span><span class="n">entity_path</span><span class="p">)</span>
+        <span class="c1"># previous_end_date = self.get_start_date()    </span>
+        <span class="c1"># interval_paths = self.get_range_path(entity_path,end_date=previous_end_date,duration=self.interval_features)    </span>
+        <span class="n">interval_paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_range_path</span><span class="p">(</span><span class="n">entity_path</span><span class="p">,</span><span class="n">end_date</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">end_date</span><span class="p">,</span><span class="n">duration</span><span class="o">=</span><span class="n">interval</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="o">*</span><span class="n">interval_paths</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">df</span>        </div>
+
+    
+<div class="viewcode-block" id="DataSourceOma.load_by_duration"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_by_duration">[docs]</a>    <span class="k">def</span> <span class="nf">load_by_duration</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">duration</span><span class="p">,</span><span class="n">end_date</span><span class="o">=</span><span class="n">Environment</span><span class="o">.</span><span class="n">extraction_end_date</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load data for a specific duration.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - duration (str): The duration for which to load data.</span>
+<span class="sd">            - end_date (datetime.date, optional): The end date for the duration. Defaults to Environment.extraction_end_date.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the data for the specified duration.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">entity_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">interval_paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_range_path</span><span class="p">(</span><span class="n">entity_path</span><span class="p">,</span><span class="n">end_date</span><span class="o">=</span><span class="n">end_date</span><span class="p">,</span><span class="n">duration</span><span class="o">=</span><span class="n">duration</span><span class="p">)</span>
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="o">*</span><span class="n">interval_paths</span><span class="p">)</span>      
+        <span class="k">return</span> <span class="n">df</span>  </div>
+    
+    <span class="c1"># TODO to replace by load_by_stage            </span>
+<div class="viewcode-block" id="DataSourceOma.load_previous_stage"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_previous_stage">[docs]</a>    <span class="k">def</span> <span class="nf">load_previous_stage</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load the output of the previous stage.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The current stage name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the data from the previous stage.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">stage</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stage</span> <span class="o">==</span> <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_raw_data</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">stage</span> <span class="o">==</span> <span class="s1">&#39;feature_extraction&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_parquet</span><span class="p">()</span></div>
+
+<div class="viewcode-block" id="DataSourceOma.load_previous_stage_init"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_previous_stage_init">[docs]</a>    <span class="k">def</span> <span class="nf">load_previous_stage_init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load the output of the previous stage with historical data.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str): The current stage name.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the data from the previous stage with historical data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">stage</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">stage</span> <span class="o">==</span> <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_history_raw_data</span><span class="p">()</span>
+        <span class="k">elif</span> <span class="n">stage</span> <span class="o">==</span> <span class="s1">&#39;feature_extraction&#39;</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">load_history</span><span class="p">(</span><span class="n">stage</span><span class="o">=</span><span class="n">stage</span><span class="p">)</span></div>
+<div class="viewcode-block" id="DataSourceOma.load_history"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_history">[docs]</a>    <span class="k">def</span> <span class="nf">load_history</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">stage</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">entity_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">year</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load historical data from a specific stage for a given year or entity path.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - stage (str, optional): The stage name. Defaults to None.</span>
+<span class="sd">            - entity_path (str, optional): The entity path. Defaults to None.</span>
+<span class="sd">            - year (int, optional): The year for which to load data. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the historical data.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="c1"># TODO put production entity path </span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entity_path</span><span class="p">:</span>
+            <span class="n">entity_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">year</span><span class="p">:</span>
+            <span class="n">entity_path</span><span class="o">+=</span><span class="s1">&#39;/year=</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">year</span><span class="p">)</span>       
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">entity_path</span><span class="p">)</span>       
+        
+        <span class="k">return</span> <span class="n">df</span> </div>
+<div class="viewcode-block" id="DataSourceOma.load_by_day"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_by_day">[docs]</a>    <span class="k">def</span> <span class="nf">load_by_day</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">date_load</span><span class="p">,</span><span class="n">stage</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">entity_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">entity_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load data for a specific day.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - date_load (datetime.date): The date for which to load data.</span>
+<span class="sd">            - stage (str, optional): The stage name. Defaults to None.</span>
+<span class="sd">            - entity_name (str, optional): The entity name. Defaults to None.</span>
+<span class="sd">            - entity_path (str, optional): The entity path. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the data for the specified day.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entity_path</span><span class="p">:</span>
+            <span class="n">entity_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_path</span><span class="p">(</span><span class="n">stage</span><span class="p">,</span><span class="n">entity_name</span><span class="p">)</span>
+        <span class="n">entity_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/year=</span><span class="si">{}</span><span class="s1">/month=</span><span class="si">{}</span><span class="s1">/day=</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">entity_path</span><span class="p">,</span><span class="n">date_load</span><span class="o">.</span><span class="n">year</span><span class="p">,</span><span class="n">date_load</span><span class="o">.</span><span class="n">month</span><span class="p">,</span><span class="n">date_load</span><span class="o">.</span><span class="n">day</span><span class="p">)</span>
+        
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">entity_path</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">df</span>   </div>
+<div class="viewcode-block" id="DataSourceOma.load_by_month"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.load_by_month">[docs]</a>    <span class="k">def</span> <span class="nf">load_by_month</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">date_load</span><span class="p">,</span><span class="n">stage</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">entity_path</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Load data for a specific month.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - date_load (datetime.date): The date for which to load data.</span>
+<span class="sd">            - stage (str, optional): The stage name. Defaults to None.</span>
+<span class="sd">            - entity_path (str, optional): The entity path. Defaults to None.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            - pyspark.sql.DataFrame: The DataFrame containing the data for the specified month.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">entity_path</span><span class="p">:</span>
+            <span class="n">entity_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_load_dict</span><span class="p">[</span><span class="n">stage</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        
+        <span class="n">entity_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/year=</span><span class="si">{}</span><span class="s1">/month=</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">entity_path</span><span class="p">,</span><span class="n">date_load</span><span class="o">.</span><span class="n">year</span><span class="p">,</span><span class="n">date_load</span><span class="o">.</span><span class="n">month</span><span class="p">)</span>
+        
+        <span class="n">df</span> <span class="o">=</span> <span class="n">Utils</span><span class="o">.</span><span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">parquet</span><span class="p">(</span><span class="n">entity_path</span><span class="p">)</span>
+        
+        <span class="k">return</span> <span class="n">df</span> </div>
+<div class="viewcode-block" id="DataSourceOma.save_init"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.save_init">[docs]</a>    <span class="k">def</span> <span class="nf">save_init</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">date_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;overwrite&#39;</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save initial DataFrame partitioned by date in parquet format.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - date_column (str, optional): The date column inside the DataFrame. Defaults to None.</span>
+<span class="sd">            - saving_mode (str, optional): The saving mode. Defaults to &#39;overwrite&#39;.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="n">output_path</span> <span class="o">=</span> <span class="s1">&#39;</span><span class="si">{}</span><span class="s1">/</span><span class="si">{}</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stage_save_dict</span><span class="p">[</span><span class="n">stage</span><span class="p">],</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">date_column</span><span class="p">:</span>
+            <span class="n">date_column</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">date</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">output_path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">save_partition_by_date</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">output_path</span><span class="p">,</span><span class="s1">&#39;parquet&#39;</span><span class="p">,</span><span class="n">date_column</span><span class="p">,</span><span class="n">saving_mode</span><span class="p">)</span></div>
+            
+<div class="viewcode-block" id="DataSourceOma.save_parquet"><a class="viewcode-back" href="../../Data%20Preparation%20Module.html#data_preparation.data_source.DataSourceOma.save_parquet">[docs]</a>    <span class="k">def</span> <span class="nf">save_parquet</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">saving_mode</span><span class="o">=</span><span class="s1">&#39;append&#39;</span><span class="p">,</span><span class="n">min_date</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Save DataFrame as parquet partitioned by date with optional filtering.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            - df (pyspark.sql.DataFrame): The DataFrame to save.</span>
+<span class="sd">            - stage (str): The stage name.</span>
+<span class="sd">            - saving_mode (str, optional): The saving mode. Defaults to &#39;append&#39;.</span>
+<span class="sd">            - min_date (datetime.date, optional): The minimum date for filtering the data. Defaults to None.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">min_date</span> <span class="ow">and</span> <span class="n">stage</span> <span class="o">!=</span><span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span>
+            <span class="n">min_date</span> <span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">start_date</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">save_parquet</span><span class="p">(</span><span class="n">df</span><span class="p">,</span><span class="n">stage</span><span class="p">,</span><span class="n">saving_mode</span><span class="p">,</span><span class="n">min_date</span><span class="o">=</span><span class="n">min_date</span><span class="p">)</span></div></div>
+        
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/js/hoverxref.js"></script>
+    <script src="../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

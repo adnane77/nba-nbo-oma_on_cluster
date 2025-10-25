@@ -1,0 +1,2006 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+<link rel="index" title="Index" href="genindex.html" /><link rel="search" title="Search" href="search.html" /><link rel="next" title="Data Preparation Module" href="Data%20Preparation%20Module.html" /><link rel="prev" title="Cloud Function Module" href="Cloud%20Function%20Module.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>Common Module - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="Project%20Overview.html">Project Overview</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="Source%20Code.html">Source Code</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Cloud%20Function%20Module.html">Cloud Function Module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Entities%20Module.html">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="Stages%20Module.html">Stages Module</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Feature%20Extraction%20Stage.html">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <section id="common-module">
+<h1>Common Module<a class="headerlink" href="#common-module" title="Permalink to this heading">#</a></h1>
+<section id="harcoded-py">
+<h2><code class="docutils literal notranslate"><span class="pre">harcoded.py</span></code><a class="headerlink" href="#harcoded-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.Environment">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">Environment</span></span><a class="reference internal" href="_modules/common/hardcoded.html#Environment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.Environment" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the environment configuration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">extraction_start_date</span></span></dt>
+<dd><p>The start date for data extraction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>datetime.date</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">raw_data_path</span></span></dt>
+<dd><p>The path for raw data storage on Google Cloud Storage (GCS).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">preprocessing_path</span></span></dt>
+<dd><p>The path for preprocessed data storage on GCS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">feat_eng_path</span></span></dt>
+<dd><p>The path for feature engineering data storage on GCS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">merge_features_path</span></span></dt>
+<dd><p>The path for merged features data storage on GCS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">training_path</span></span></dt>
+<dd><p>The path for storing the training dataset on GCS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">testing_path</span></span></dt>
+<dd><p>The path for storing the testing dataset on GCS. (Note: This is a dummy bucket.)</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cg_tg_path</span></span></dt>
+<dd><p>The path for a churn use case on GCS.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">today_date</span></span></dt>
+<dd><p>The current date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>datetime.date</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">extraction_end_date</span></span></dt>
+<dd><p>The end date for data extraction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>datetime.date</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p><cite>extraction_start_date</cite> and <cite>extraction_end_date</cite> can be updated to control the data extraction range.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.MSISDN_base">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">MSISDN_base</span></span><a class="reference internal" href="_modules/common/hardcoded.html#MSISDN_base"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.MSISDN_base" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the MSISDN base configuration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">path</span></span></dt>
+<dd><p>The path to the CSV file containing the MSISDN base data on Google Cloud Storage (GCS).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">path_to_save</span></span></dt>
+<dd><p>The path on GCS to save the processed MSISDN base data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">allowed_nans</span></span></dt>
+<dd><p>The threshold for allowed NaN values in the data (0.001 represents 0.1%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">dtypes</span></span></dt>
+<dd><p>A dictionary specifying data types for certain columns, e.g., {‘msisdn’: ‘int’, ‘bill_cycle’: ‘int’}.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">concise_status_names</span></span></dt>
+<dd><p>A dictionary mapping long status names to shorter abbreviations for concise representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_keep</span></span></dt>
+<dd><p>A list of column names to keep in the processed data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_activation_date_threshold</span></span></dt>
+<dd><p>The threshold for the activation date of MSISDNs (0.01 represents 1%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_multi_eod_threshold</span></span></dt>
+<dd><p>The threshold for multiple end-of-day events for MSISDNs (0.01 represents 1%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_multi_eod_tbd_threshold</span></span></dt>
+<dd><p>The threshold for multiple end-of-day TBD events for MSISDNs (0.01 represents 1%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_after_status_threshold</span></span></dt>
+<dd><p>The threshold for the occurrence of events after a specific status (0.01 represents 1%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_starting_SUSP_S01_threshold</span></span></dt>
+<dd><p>The threshold for starting SUSP events with S01 status (0.05 represents 5%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">MSISDN_starting_SUSP_S03_threshold</span></span></dt>
+<dd><p>The threshold for starting SUSP events with S03 status (0.05 represents 5%).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">grp_cols</span></span></dt>
+<dd><p>A list of column names to group data for processing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">label_status</span></span></dt>
+<dd><p>The label status used for the MSISDN base data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">begin_date</span></span></dt>
+<dd><p>The start date for data processing (in ‘yyyy-mm-dd’ format).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">end_date</span></span></dt>
+<dd><p>The end date for data processing (in ‘yyyy-mm-dd’ format).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">max_days_SUSP_S01</span></span></dt>
+<dd><p>The maximum number of days for SUSP S01 status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">output_path</span></span></dt>
+<dd><p>The path on GCS to store the processed data in Parquet format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.SC_conf">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">SC_conf</span></span><a class="reference internal" href="_modules/common/hardcoded.html#SC_conf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.SC_conf" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the SC (Service Class) configuration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">sc_merge_MSISDN</span></span></dt>
+<dd><p>The column name to be used as the key for merging SC data by MSISDN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">sc_merge_DATE</span></span></dt>
+<dd><p>The column name to be used as the key for merging SC data by date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">input_paths_sc_change_ini</span></span></dt>
+<dd><p>A list of paths on Google Cloud Storage (GCS) containing SC change data files.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">input_path_sc_complement_ini</span></span></dt>
+<dd><p>The path on GCS to the SC complement data file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">offer_dict_path</span></span></dt>
+<dd><p>The path on GCS to the OMA (Open Mobile Alliance) SC dictionary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p><cite>sc_merge_MSISDN</cite> and <cite>sc_merge_DATE</cite> specify the columns to use for merging SC data during processing.</p></li>
+<li><p>The <cite>input_paths_sc_change_ini</cite> attribute contains a list of paths to different SC change data files on GCS.</p></li>
+<li><p><cite>input_path_sc_complement_ini</cite> specifies the path to the SC complement data file on GCS.</p></li>
+<li><p><cite>offer_dict_path</cite> is the path to the SC dictionary file on GCS.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.AdmConf">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">AdmConf</span></span><a class="reference internal" href="_modules/common/hardcoded.html#AdmConf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.AdmConf" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the ADM (Access Device Management) configuration.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">path</span></span></dt>
+<dd><p>The base path on Google Cloud Storage (GCS) for raw data storage.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">tac_dict_path</span></span></dt>
+<dd><p>The path on GCS to the ADM data dictionary stored in Parquet format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">adm_dates</span></span></dt>
+<dd><p>A list of dates representing specific ADM data dates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">path_to_save</span></span></dt>
+<dd><p>The path on GCS to save the processed ADM data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The <cite>tac_dict_path</cite> attribute points to the location of the ADM data dictionary stored in Parquet format.</p></li>
+<li><p>The <cite>adm_dates</cite> attribute contains a list of specific dates corresponding to ADM data.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.FeatureExtraction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">FeatureExtraction</span></span><a class="reference internal" href="_modules/common/hardcoded.html#FeatureExtraction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.FeatureExtraction" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the configuration for feature extraction.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">col_MSISDN</span></span></dt>
+<dd><p>The column name representing the MSISDN (Mobile Subscriber Integrated Services Digital Network Number).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">col_DATE</span></span></dt>
+<dd><p>The column name representing the date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_start_streak</span></span></dt>
+<dd><p>Temporary column name representing the start of a streak.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_streak_id</span></span></dt>
+<dd><p>Temporary column name representing the streak ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_streak_counter</span></span></dt>
+<dd><p>Temporary column name representing the streak counter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_streak_counter_0</span></span></dt>
+<dd><p>Temporary column name representing the streak counter with value 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_drop_by_table</span></span></dt>
+<dd><p>A dictionary containing lists of column names to drop for each table during feature extraction.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The <cite>cols_to_drop_by_table</cite> attribute specifies the columns to drop for each table during feature extraction.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.PostProcessing">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">PostProcessing</span></span><a class="reference internal" href="_modules/common/hardcoded.html#PostProcessing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.PostProcessing" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the configuration for post-processing after feature extraction.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">date</span></span></dt>
+<dd><p>The column name representing the date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">activ_date</span></span></dt>
+<dd><p>The column name representing the activation date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_fillna_0</span></span></dt>
+<dd><p>A list of column names for which NaN values will be filled with 0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_fillna_1</span></span></dt>
+<dd><p>A list of column names for which NaN values will be filled with 1.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_fillna_90</span></span></dt>
+<dd><p>A list of column names for which NaN values will be filled with 90.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_fillna_60</span></span></dt>
+<dd><p>A list of column names for which NaN values will be filled with 60.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_to_fillna_30</span></span></dt>
+<dd><p>A list of column names for which NaN values will be filled with 30.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">days_no_traffic_cols</span></span></dt>
+<dd><p>A list of tuples containing column names and their corresponding days to fill NaN values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuples</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">max_days_no_traffic_cols</span></span></dt>
+<dd><p>A list of tuples containing column names and their corresponding maximum days to fill NaN values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list of tuples</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>The attributes <cite>cols_to_fillna_0</cite>, <cite>cols_to_fillna_1</cite>, <cite>cols_to_fillna_90</cite>, and <cite>cols_to_fillna_60</cite>
+specify the columns for which specific NaN value replacement will be performed.</p></li>
+<li><p>The attributes <cite>days_no_traffic_cols</cite> and <cite>max_days_no_traffic_cols</cite> contain column names and their respective days to fill NaN values based on certain conditions.</p></li>
+</ul>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="common.hardcoded.LabelAttributes">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.hardcoded.</span></span><span class="sig-name descname"><span class="pre">LabelAttributes</span></span><a class="reference internal" href="_modules/common/hardcoded.html#LabelAttributes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.hardcoded.LabelAttributes" title="Permalink to this definition">#</a></dt>
+<dd><p>Class representing the configuration for label attributes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">label_susp_s03</span></span></dt>
+<dd><p>The column name representing the label for susp_s03.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_is_active</span></span></dt>
+<dd><p>A temporary column name representing the active status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_days_till_next_bill_date</span></span></dt>
+<dd><p>A temporary column name representing days until the next bill date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_days_till_next_susp_s03_from_next_bill_active</span></span></dt>
+<dd><p>A temporary column name representing days until the next susp_s03 from the next bill active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_days_till_next_susp_s03_from_prev_bill_active</span></span></dt>
+<dd><p>A temporary column name representing days until the next susp_s03 from the previous bill active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">table_name</span></span></dt>
+<dd><p>The name of the training set table.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">msisdn_sups_s03_less_79</span></span></dt>
+<dd><p>The column name representing MSISDN_SUSP_S03_less_79.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">days_from_campaign</span></span></dt>
+<dd><p>The number of days from the campaign.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">latency</span></span></dt>
+<dd><p>The latency value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">days_till_next_bill_date</span></span></dt>
+<dd><p>The number of days until the next bill date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">min_days_till_S03</span></span></dt>
+<dd><p>The minimum number of days until S03.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">max_days_till_S03</span></span></dt>
+<dd><p>The maximum number of days until S03.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">days_to_drop_beginning</span></span></dt>
+<dd><p>The number of days to drop from the beginning (features look into up to 3 months in the past).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">days_to_drop_end</span></span></dt>
+<dd><p>The number of days to drop from the end (days_till_next_bill_date + max_days_till_S03).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">year</span></span></dt>
+<dd><p>The column name representing the year.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">month</span></span></dt>
+<dd><p>The column name representing the month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">bill</span></span></dt>
+<dd><p>The column name representing the bill.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_year_prev</span></span></dt>
+<dd><p>A temporary column name representing the previous year.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_month_prev</span></span></dt>
+<dd><p>A temporary column name representing the previous month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_year_next</span></span></dt>
+<dd><p>A temporary column name representing the next year.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_month_next</span></span></dt>
+<dd><p>A temporary column name representing the next month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_next_bill_1</span></span></dt>
+<dd><p>A list of column names representing next bill attributes (year, month, bill).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_next_bill_2</span></span></dt>
+<dd><p>A list of column names representing previous bill attributes (temp_year_prev, temp_month_prev, bill).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">cols_next_bill_3</span></span></dt>
+<dd><p>A list of column names representing next bill attributes (temp_year_next, temp_month_next, bill).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">date</span></span></dt>
+<dd><p>The column name representing the date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">day</span></span></dt>
+<dd><p>The column name representing the day.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_date_prev</span></span></dt>
+<dd><p>A temporary column name representing the previous date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_date_next</span></span></dt>
+<dd><p>A temporary column name representing the next date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_prev_bill_date</span></span></dt>
+<dd><p>A temporary column name representing the previous bill date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_next_bill_date</span></span></dt>
+<dd><p>A temporary column name representing the next bill date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_is_susp_s03</span></span></dt>
+<dd><p>A temporary column name representing the suspension status for S03.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_is_resil</span></span></dt>
+<dd><p>A temporary column name representing the resilience status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">status</span></span></dt>
+<dd><p>The column name representing the status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">susp_s03</span></span></dt>
+<dd><p>The value for the SUSP_S03 status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">resil</span></span></dt>
+<dd><p>The value for the RESIL status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">streak_counter</span></span></dt>
+<dd><p>The column name representing the streak counter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">status_vals</span></span></dt>
+<dd><p>A list of possible status values (ACTIV, REHAB_S01, REHAB_S03).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_date_susp_s03</span></span></dt>
+<dd><p>A temporary column name representing the date for susp_s03.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">temp_next_susp_s03_date</span></span></dt>
+<dd><p>A temporary column name representing the next susp_s03 date.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">tenure</span></span></dt>
+<dd><p>The column name representing the tenure.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="utils-py">
+<h2><code class="docutils literal notranslate"><span class="pre">utils.py</span></code><a class="headerlink" href="#utils-py" title="Permalink to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="common.utils.Utils">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">common.utils.</span></span><span class="sig-name descname"><span class="pre">Utils</span></span><a class="reference internal" href="_modules/common/utils.html#Utils"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils" title="Permalink to this definition">#</a></dt>
+<dd><p>A utility class that provides common functions and attributes.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">spark</span></span></dt>
+<dd><p>A reference to a SparkSession object.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>SparkSession or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">-</span> <span class="pre">operations</span></span></dt>
+<dd><p>A dictionary that maps string operators (‘&gt;’ and ‘&lt;’) to their corresponding operator functions from the operator module.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.create_spark_session">
+<span class="sig-name descname"><span class="pre">create_spark_session</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.create_spark_session"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.create_spark_session" title="Permalink to this definition">#</a></dt>
+<dd><blockquote>
+<div><p>Create spark session to be able to use spark object and functions</p>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>process_name</strong> (<em>-</em>) – name of session to create</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>spark object</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>object</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.generate_series_dates_between">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">generate_series_dates_between</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interval</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name_col_date</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.generate_series_dates_between"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.generate_series_dates_between" title="Permalink to this definition">#</a></dt>
+<dd><p>Generate a DataFrame with a series of dates between the given start and stop dates.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<em>-</em>) – The starting date in string format (e.g., “YYYY-MM-DD”).</p></li>
+<li><p><strong>stop</strong> (<em>-</em>) – The ending date in string format (e.g., “YYYY-MM-DD”).</p></li>
+<li><p><strong>interval</strong> (<em>-</em>) – The interval between dates as a string in the format “N [time unit]”,
+where N is an integer and [time unit] can be “day(s)”, “week(s)”,
+“month(s)”, or “year(s)”.</p></li>
+<li><p><strong>name_col_date</strong> (<em>-</em>) – The name of the column that will store the dates in the output DataFrame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>A DataFrame containing a series of dates between the start and stop dates,</dt><dd><p>with the specified interval.</p>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.encode_col">
+<span class="sig-name descname"><span class="pre">encode_col</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encode_cols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.encode_col"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.encode_col" title="Permalink to this definition">#</a></dt>
+<dd><p>Encode a single categorical column in a DataFrame using one-hot encoding.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame to be encoded.</p></li>
+<li><p><strong>encode_cols</strong> (<em>-</em>) – A list of column names or a single column name to be one-hot encoded.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><dl class="simple">
+<dt>A tuple containing:</dt><dd><ul class="simple">
+<li><p>df_encoded (pyspark.DataFrame): The DataFrame with the categorical column one-hot encoded.</p></li>
+<li><p>encoded_column_names (list): A list of strings representing the names of the newly created encoded columns.</p></li>
+</ul>
+</dd>
+</dl>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>tuple</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.encode_cols">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">encode_cols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">encode_cols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.encode_cols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.encode_cols" title="Permalink to this definition">#</a></dt>
+<dd><p>Encode categorical columns in a DataFrame using one-hot encoding.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame containing the categorical columns to be one-hot encoded.</p></li>
+<li><p><strong>encode_cols</strong> (<em>-</em>) – The name(s) of the column(s) to be one-hot encoded. It can be a single column name as
+a string or a list of column names.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><ul class="simple">
+<li><dl class="simple">
+<dt>pyspark.sql.DataFrame: The DataFrame with the specified columns one-hot encoded and appended to the original</dt><dd><p>DataFrame.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>list: A list of strings containing the new column names generated after one-hot encoding. Each string follows</dt><dd><p>the format: “&lt;column_name&gt;_&lt;category_name&gt;”, where “&lt;column_name&gt;” is the original column name and
+“&lt;category_name&gt;” is the distinct value in the column.</p>
+</dd>
+</dl>
+</li>
+</ul>
+</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.agg_cols">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">agg_cols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grp_cols</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.agg_cols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.agg_cols" title="Permalink to this definition">#</a></dt>
+<dd><p>Perform aggregation on specified columns in a DataFrame based on grouping columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame on which aggregation is to be performed.</p></li>
+<li><p><strong>cols</strong> (<em>-</em>) – A list of column names to be aggregated. It can contain numerical columns only.</p></li>
+<li><p><strong>grp_cols</strong> (<em>-</em>) – A list of column names to be used as grouping columns for aggregation.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The DataFrame with aggregated results based on the specified grouping and columns.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.filter">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.filter" title="Permalink to this definition">#</a></dt>
+<dd><p>Filter a DataFrame based on a condition and a threshold proportion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame to be filtered.</p></li>
+<li><p><strong>threshold</strong> (<em>-</em>) – The threshold proportion. If the proportion of rows satisfying the condition is below this
+threshold, the rows will be filtered out.</p></li>
+<li><p><strong>prop</strong> (<em>-</em>) – The proportion of rows satisfying the condition in the DataFrame.</p></li>
+<li><p><strong>condition</strong> (<em>-</em>) – The condition used to filter the DataFrame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filtered DataFrame.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>- ValueError</strong> – If the proportion of rows satisfying the condition is above or equal to the threshold.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.w_unbounded_preceding">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">w_unbounded_preceding</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">upper_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lower_bound</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-</span> <span class="pre">9223372036854775808</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.w_unbounded_preceding"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.w_unbounded_preceding" title="Permalink to this definition">#</a></dt>
+<dd><p>Create a window specification with unbounded preceding and optional upper bound.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>col_MSISDN</strong> (<em>-</em>) – The name of the column used for partitioning the window. It specifies the groups or
+partitions within which the window function will be applied.</p></li>
+<li><p><strong>col_DATE</strong> (<em>-</em>) – The name of the column used for ordering the window. It determines the order in which the rows
+will be included in the window frame.</p></li>
+<li><p><strong>upper_bound</strong> (<em>-</em>) – The upper bound of the window frame. If set to 0 (default), there is no upper
+bound (unbounded preceding). If set to a non-zero integer, it specifies the
+number of rows after the current row to include in the window frame.
+If set to a string, it should be a timedelta expression representing the
+time range after the current row. (e.g., “1 week”, “3 days”, etc.).</p></li>
+<li><p><strong>lower_bound</strong> (<em>-</em>) – The lower bound of the window frame. It is usually set to
+Window.unboundedPreceding (default) to include all rows from the beginning of
+the partition to the current row.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A PySpark Window specification with the defined partitioning, ordering, and range boundaries.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.sql.Window</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.define_msisdn_window_past">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">define_msisdn_window_past</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_days_start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_days_end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.define_msisdn_window_past"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.define_msisdn_window_past" title="Permalink to this definition">#</a></dt>
+<dd><p>Define a window specification to include past rows within a specified date range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>col_MSISDN</strong> (<em>-</em>) – The name(s) of the column(s) used for partitioning the window. It specifies the groups
+or partitions within which the window function will be applied.</p></li>
+<li><p><strong>col_DATE</strong> (<em>-</em>) – The name of the column used for ordering the window. It determines the order in which the rows
+will be included in the window frame.</p></li>
+<li><p><strong>num_days_start</strong> (<em>-</em>) – The number of days for the lower bound of the window frame. It specifies the time range
+before the current row to include in the window frame.</p></li>
+<li><p><strong>num_days_end</strong> (<em>-</em>) – The number of days for the upper bound of the window frame. It specifies the time range
+before the current row to include in the window frame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A PySpark Window specification with the defined partitioning, ordering, and range boundaries.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.sql.Window</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.df_activation_date">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">df_activation_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.df_activation_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.df_activation_date" title="Permalink to this definition">#</a></dt>
+<dd><p>Get the latest activation date for each MSISDN in the DataFrame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>df</strong> (<em>-</em>) – The DataFrame to be processed.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The DataFrame containing the latest activation date for each “msisdn”.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.fill_column">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fill_column</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.fill_column"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.fill_column" title="Permalink to this definition">#</a></dt>
+<dd><p>Fill a column in the DataFrame with a specified value.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame to be processed.</p></li>
+<li><p><strong>column</strong> (<em>-</em>) – The name of the column to be filled with the specified value.</p></li>
+<li><p><strong>value</strong> (<em>-</em>) – The value to fill the column with.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The DataFrame with the specified column filled with the provided value.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.filter_distinct">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">filter_distinct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_columns</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operators</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.filter_distinct"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.filter_distinct" title="Permalink to this definition">#</a></dt>
+<dd><p>Filter a DataFrame based on distinct values of specified columns using comparison operators.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>main_column</strong> (<em>-</em>) – The name of the main column to select in the resulting DataFrame.</p></li>
+<li><p><strong>key_columns</strong> (<em>-</em>) – A list of column names used for filtering.</p></li>
+<li><p><strong>values</strong> (<em>-</em>) – A list of values corresponding to the key_columns for filtering.</p></li>
+<li><p><strong>operators</strong> (<em>-</em>) – A list of comparison operators (‘==’, ‘&gt;=’, ‘&lt;=’, ‘&gt;’, ‘&lt;’, ‘!=’).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A list of distinct values from the main_column that satisfy the filtering conditions.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>list</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>The input DataFrame should contain all the specified key_columns.</p></li>
+<li><p>The filtering is performed using the specified operators to compare the values of key_columns with the corresponding values in the values list.</p></li>
+<li><p>The resulting list will contain distinct values from the main_column that satisfy the filtering conditions.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.fill_forward">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fill_forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_col_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.fill_forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.fill_forward" title="Permalink to this definition">#</a></dt>
+<dd><p>Fill null values in a column with the last non-null value within a window partitioned by an ID column
+and ordered by a key column in ascending order.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>id_column</strong> (<em>-</em>) – The name of the ID column used for partitioning the window.</p></li>
+<li><p><strong>key_column</strong> (<em>-</em>) – The name of the key column used for ordering the window.</p></li>
+<li><p><strong>fill_column</strong> (<em>-</em>) – The name of the column to be filled.</p></li>
+<li><p><strong>new_col_name</strong> (<em>-</em>) – The name of the new column to store the filled values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A new DataFrame with null values in the fill_column filled with the last non-null value within the window.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>The input DataFrame should contain the specified id_column, key_column, and fill_column.</p></li>
+<li><p>The returned DataFrame will be a modified version of the input DataFrame with a new column storing the filled values.</p></li>
+<li><p>The filling is performed within a window partitioned by the id_column and ordered by the key_column in ascending order.</p></li>
+<li><p>The null values in the fill_column are replaced with the last non-null value within the window.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.fill_backward">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">fill_backward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fill_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_col_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.fill_backward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.fill_backward" title="Permalink to this definition">#</a></dt>
+<dd><p>Fills the null values in the specified column using the first non-null value in a backward window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>id_column</strong> (<em>-</em>) – The column used for partitioning the data.</p></li>
+<li><p><strong>key_column</strong> (<em>-</em>) – The column used for ordering the data within each partition.</p></li>
+<li><p><strong>fill_column</strong> (<em>-</em>) – The column containing the values to be filled.</p></li>
+<li><p><strong>new_col_name</strong> (<em>-</em>) – The name of the new column to store the filled values.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input DataFrame with the specified column filled using a backward window.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.date_format">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">date_format</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_dt_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.date_format"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.date_format" title="Permalink to this definition">#</a></dt>
+<dd><p>Converts a column containing dates in a given format to a new date column with a specified format.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>new_dt_col</strong> (<em>-</em>) – The name of the new date column.</p></li>
+<li><p><strong>dt_col</strong> (<em>-</em>) – The name of the column containing dates to be formatted.</p></li>
+<li><p><strong>format</strong> (<em>-</em>) – The format of the dates in the source column.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input DataFrame with a new date column in the specified format.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.update_types_msisdn_base">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">update_types_msisdn_base</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">types_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.update_types_msisdn_base"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.update_types_msisdn_base" title="Permalink to this definition">#</a></dt>
+<dd><p>Updates the data types of columns in the DataFrame based on the provided dictionary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>types_dict</strong> (<em>-</em>) – A dictionary mapping column names to their desired data types.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input DataFrame with updated column data types.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.check_and_drop_nas">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">check_and_drop_nas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_nas</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.check_and_drop_nas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.check_and_drop_nas" title="Permalink to this definition">#</a></dt>
+<dd><p>Checks for and drops rows with NaN values in the DataFrame columns.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>threshold_nas</strong> (<em>-</em>) – The threshold proportion of NaN values per column.
+Columns with a proportion of NaNs above this threshold will be dropped.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input DataFrame with rows containing NaN values dropped.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>- ValueError</strong> – If a column has a proportion of NaNs above the specified threshold.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.concise_status_names">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">concise_status_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status_col</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_status_col</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.concise_status_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.concise_status_names" title="Permalink to this definition">#</a></dt>
+<dd><p>Replaces the status names in a DataFrame column with more concise names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The input DataFrame.</p></li>
+<li><p><strong>status_col</strong> (<em>-</em>) – The name of the column containing the original status names.</p></li>
+<li><p><strong>new_status_col</strong> (<em>-</em>) – The name of the new column to store the concise status names.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The input DataFrame with the status names replaced by more concise names.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.drop_temp_cols">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">drop_temp_cols</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_cols_to_drop</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.drop_temp_cols"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.drop_temp_cols" title="Permalink to this definition">#</a></dt>
+<dd><p>Drop temporary columns from a DataFrame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>df</strong> (<em>-</em>) – The DataFrame from which the columns will be dropped.</p></li>
+<li><p><strong>initial_cols_to_drop</strong> (<em>-</em>) – A list of column names to be dropped in addition to the temporary columns.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The DataFrame with the specified columns dropped.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.DataFrame</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.w_unbounded_preceding_v1">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">w_unbounded_preceding_v1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.w_unbounded_preceding_v1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.w_unbounded_preceding_v1" title="Permalink to this definition">#</a></dt>
+<dd><p>Creates a Window specification with unbounded preceding rows up to and including the current row based on a specified column.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>col_MSISDN</strong> (<em>str</em>) – The name of the column used for partitioning the data.</p></li>
+<li><p><strong>col_DATE</strong> (<em>str</em>) – The name of the column used for ordering the data within each partition.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A Window specification with unbounded preceding rows up to and including the current row.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>WindowSpec</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.w_unbounded_preceding_v2">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">w_unbounded_preceding_v2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.w_unbounded_preceding_v2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.w_unbounded_preceding_v2" title="Permalink to this definition">#</a></dt>
+<dd><p>Creates a Window specification with unbounded preceding rows up to the row immediately before the current row based on a specified column.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>col_MSISDN</strong> (<em>str</em>) – The name of the column used for partitioning the data.</p></li>
+<li><p><strong>col_DATE</strong> (<em>str</em>) – The name of the column used for ordering the data within each partition.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A Window specification with unbounded preceding rows up to the row immediately before the current row.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>WindowSpec</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="common.utils.Utils.w_unbounded_following">
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">w_unbounded_following</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">col_MSISDN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_DATE</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/common/utils.html#Utils.w_unbounded_following"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#common.utils.Utils.w_unbounded_following" title="Permalink to this definition">#</a></dt>
+<dd><p>Create a window specification with unbounded following.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>col_MSISDN</strong> (<em>-</em>) – The name of the column used for partitioning the window. It specifies the groups or partitions
+within which the window function will be applied.</p></li>
+<li><p><strong>col_DATE</strong> (<em>-</em>) – The name of the column used for ordering the window. It determines the order in which the rows
+will be included in the window frame.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A PySpark Window specification with the defined partitioning, ordering, and range boundaries.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p>pyspark.sql.Window</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="Data%20Preparation%20Module.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Data Preparation Module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="Cloud%20Function%20Module.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Cloud Function Module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Common Module</a><ul>
+<li><a class="reference internal" href="#harcoded-py"><code class="docutils literal notranslate"><span class="pre">harcoded.py</span></code></a></li>
+<li><a class="reference internal" href="#utils-py"><code class="docutils literal notranslate"><span class="pre">utils.py</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/scripts/furo.js"></script>
+    <script src="_static/js/hoverxref.js"></script>
+    <script src="_static/js/tooltipster.bundle.min.js"></script>
+    <script src="_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

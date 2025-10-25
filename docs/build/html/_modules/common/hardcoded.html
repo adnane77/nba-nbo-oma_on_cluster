@@ -1,0 +1,683 @@
+<!doctype html>
+<html class="no-js" lang="en">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" />
+
+    <!-- Generated with Sphinx 5.0.2 and Furo 2022.12.07 -->
+        <title>common.hardcoded - NBA/NBO CHURN v1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?digest=91d0f0d1c444bdcb17a68e833c7a53903343c195" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.custom.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster.bundle.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-shadow.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-punk.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-noir.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-light.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/tooltipster-sideTip-borderless.min.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/micromodal.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?digest=30d1aed668e5c3a91c3e3bf6a60b675221979f0e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-half" viewBox="0 0 24 24">
+    <title>Auto light/dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-shadow">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M13 12h5" />
+      <path d="M13 15h4" />
+      <path d="M13 18h1" />
+      <path d="M13 9h4" />
+      <path d="M13 6h1" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">NBA/NBO  CHURN v1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  
+  <span class="sidebar-brand-text">NBA/NBO  CHURN v1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../Introduction.html">Introduction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Requirements.html">Project Requirements</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Technical%20Requirements.html">Technical Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Data%20Requirements.html">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Project%20Overview.html">Project Overview</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Project%20Architecture.html">Project Architecture</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Source%20Code.html">Source Code</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Common%20Module.html">Common Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Data%20Preparation%20Module.html">Data Preparation Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Entities%20Module.html">Entities Module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Pipelines%20Module.html">Pipelines Module</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../Stages%20Module.html">Stages Module</a><input class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../Preprocessing%20Stage.html">Preprocessing Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Extraction%20Stage.html">Feature Extraction Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Feature%20Engineering%20Stage.html">Feature Engineering Stage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../Machine%20Learning%20Stage.html">Machine Learning Stage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Model%20Performance.html">Model Performance</a><input class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Evaluation.html">Model Evaluation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Model%20Monitoring.html">Model Monitoring</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../Usage%20Guidelines.html">Usage Guidelines</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main">
+          <h1>Source code for common.hardcoded</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span> <span class="nn">datetime</span>
+
+<div class="viewcode-block" id="Environment"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.Environment">[docs]</a><span class="k">class</span> <span class="nc">Environment</span><span class="p">:</span>
+
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the environment configuration.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - extraction_start_date (datetime.date): The start date for data extraction.</span>
+<span class="sd">       - raw_data_path (str): The path for raw data storage on Google Cloud Storage (GCS).</span>
+<span class="sd">       - preprocessing_path (str): The path for preprocessed data storage on GCS.</span>
+<span class="sd">       - feat_eng_path (str): The path for feature engineering data storage on GCS.</span>
+<span class="sd">       - merge_features_path (str): The path for merged features data storage on GCS.</span>
+<span class="sd">       - training_path (str): The path for storing the training dataset on GCS.</span>
+<span class="sd">       - testing_path (str): The path for storing the testing dataset on GCS. (Note: This is a dummy bucket.)</span>
+<span class="sd">       - cg_tg_path (str): The path for a churn use case on GCS.</span>
+<span class="sd">       - today_date (datetime.date): The current date.</span>
+<span class="sd">       - extraction_end_date (datetime.date): The end date for data extraction.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - `extraction_start_date` and `extraction_end_date` can be updated to control the data extraction range.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="c1"># GCP bucket</span>
+    <span class="n">raw_data_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-raw-data&#39;</span>
+    <span class="n">preprocessing_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-preprocessing&#39;</span>
+    <span class="n">feat_eng_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-features-engineering--refactor&#39;</span>
+    <span class="n">merge_features_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-merge-features-2-2&#39;</span><span class="c1">#&#39;gs://nba-nbo-merge-features-refactor&#39;</span>
+    <span class="n">training_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-training-set&#39;</span>
+    <span class="n">model_churn</span> <span class="o">=</span> <span class="s1">&#39;gs://models_churn&#39;</span>
+    <span class="n">cg_tg_path</span> <span class="o">=</span> <span class="s1">&#39;gs://cg-tg_churn&#39;</span>
+    <span class="n">churn_campaign</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-use-cases-prod&#39;</span>
+    <span class="n">tac_dict_path</span> <span class="o">=</span> <span class="s2">&quot;gs://adm-features-test/admData1.parquet/&quot;</span>
+    <span class="c1">#dummy bucket below fro any type of test</span>
+    <span class="n">testing_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-testing&#39;</span>
+
+    
+    <span class="c1"># End date of extraction to use</span>
+    <span class="n">today_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+    
+
+    <span class="c1"># get last wednesday</span>
+    <span class="n">days_diff_last_wednesday</span> <span class="o">=</span> <span class="p">(</span><span class="n">today_date</span><span class="o">.</span><span class="n">weekday</span><span class="p">()</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="o">%</span> <span class="mi">7</span>
+    <span class="n">extraction_end_date</span> <span class="o">=</span> <span class="n">today_date</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">days_diff_last_wednesday</span><span class="p">)</span>    
+    <span class="c1"># extraction_end_date = datetime.date(2024,1,10)</span>
+    
+    <span class="c1"># trigger pipeline bucket</span>
+    <span class="n">trigger_features_creation_old</span> <span class="o">=</span> <span class="s1">&#39;features-engineering&#39;</span>
+    <span class="n">trigger_prediction_churn</span> <span class="o">=</span> <span class="s1">&#39;prediction-churn&#39;</span>
+    
+    <span class="c1"># GCP service account</span>
+    <span class="n">service_account_dataproc</span> <span class="o">=</span> <span class="s1">&#39;nba-nbo-dataproc@ojo-data-squad.iam.gserviceaccount.com&#39;</span>
+    <span class="n">project_id_gcp</span> <span class="o">=</span> <span class="s1">&#39;ojo-data-squad&#39;</span>
+    
+    <span class="c1"># Date to use for init of pipeline for table with montly aggreegation of raw-data as Most_Used_Cell or Network KPI</span>
+    <span class="n">min_date</span> <span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">max_date</span><span class="o">=</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">22</span><span class="p">)</span>
+    
+    <span class="c1"># Training variable TODO create TrainingAttribute class  ??</span>
+    <span class="n">bucket_name_training_set</span> <span class="o">=</span> <span class="s1">&#39;nba-nbo-training-set&#39;</span>
+    <span class="n">prefix_training_set</span> <span class="o">=</span> <span class="s1">&#39;all_training_set_2023-12-20/year=</span><span class="si">{year}</span><span class="s1">/month=</span><span class="si">{month}</span><span class="s1">/&#39;</span>
+    <span class="n">training_date</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">7</span><span class="p">)]</span> <span class="c1"># use as a border start date to end date : two values are expected</span>
+    <span class="n">testing_date</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">8</span><span class="p">),(</span><span class="mi">2023</span><span class="p">,</span><span class="mi">8</span><span class="p">)]</span> <span class="c1"># use as a border start date to end date : two values are expected</span>
+    <span class="n">tuning_batch_border</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">tuning_batch_len</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">target_size</span> <span class="o">=</span> <span class="mi">26000</span>  
+    
+    <span class="c1"># Model index variable</span>
+    <span class="n">index_V2</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">index_regular</span> <span class="o">=</span> <span class="s1">&#39;2_2_regular&#39;</span>
+    <span class="n">index_all</span> <span class="o">=</span>  <span class="s1">&#39;2_2&#39;</span>
+    <span class="n">index_yoxo</span> <span class="o">=</span> <span class="s1">&#39;2_2_yoxo&#39;</span>
+    <span class="n">version_in_prod</span> <span class="o">=</span> <span class="p">[</span><span class="n">index_V2</span><span class="p">,</span><span class="n">index_all</span><span class="p">]</span>
+    <span class="n">campaign_dict</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">&#39;regular&#39;</span><span class="p">:{</span><span class="s1">&#39;model_version&#39;</span><span class="p">:</span><span class="n">index_all</span><span class="p">,</span>
+                   <span class="s1">&#39;type_offer&#39;</span><span class="p">:</span><span class="kc">None</span><span class="p">},</span>
+        <span class="s1">&#39;yoxo&#39;</span><span class="p">:{</span><span class="s1">&#39;model_version&#39;</span><span class="p">:</span><span class="n">index_all</span><span class="p">,</span>
+                <span class="s1">&#39;type_offer&#39;</span><span class="p">:</span><span class="s1">&#39;yoxo&#39;</span><span class="p">},</span>
+        <span class="s1">&#39;regular_previous&#39;</span><span class="p">:{</span><span class="s1">&#39;model_version&#39;</span><span class="p">:</span><span class="n">index_V2</span><span class="p">,</span>
+                            <span class="s1">&#39;type_offer&#39;</span><span class="p">:</span><span class="kc">None</span><span class="p">}</span>
+    <span class="p">}</span>
+    
+    <span class="c1"># Plan code variable to be updated using sc_dict if necessary</span>
+    <span class="n">plan_dar_box</span> <span class="o">=</span> <span class="p">[</span><span class="mi">620</span><span class="p">,</span><span class="mi">723</span><span class="p">,</span><span class="mi">724</span><span class="p">,</span><span class="mi">725</span><span class="p">,</span><span class="mi">736</span><span class="p">,</span><span class="mi">549</span><span class="p">,</span><span class="mi">548</span><span class="p">,</span><span class="mi">727</span><span class="p">,</span><span class="mi">791</span><span class="p">,</span><span class="mi">758</span><span class="p">,</span><span class="mi">783</span><span class="p">]</span>
+    <span class="n">plan_to_exclude</span> <span class="o">=</span> <span class="p">[</span><span class="mi">490</span><span class="p">,</span><span class="mi">621</span><span class="p">]</span> <span class="o">+</span> <span class="n">plan_dar_box</span>
+    <span class="n">plan_yoxo</span> <span class="o">=</span> <span class="p">[</span><span class="mi">792</span><span class="p">,</span><span class="mi">763</span><span class="p">,</span><span class="mi">793</span><span class="p">,</span><span class="mi">762</span><span class="p">,</span><span class="mi">781</span><span class="p">,</span><span class="mi">764</span><span class="p">,</span><span class="mi">794</span><span class="p">]</span>                           </div>
+    
+    
+                                
+                                
+    
+<div class="viewcode-block" id="MSISDN_base"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.MSISDN_base">[docs]</a><span class="k">class</span> <span class="nc">MSISDN_base</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the MSISDN base configuration.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - path (str): The path to the CSV file containing the MSISDN base data on Google Cloud Storage (GCS).</span>
+<span class="sd">       - path_to_save (str): The path on GCS to save the processed MSISDN base data.</span>
+<span class="sd">       - allowed_nans (float): The threshold for allowed NaN values in the data (0.001 represents 0.1%).</span>
+<span class="sd">       - dtypes (dict): A dictionary specifying data types for certain columns, e.g., {&#39;msisdn&#39;: &#39;int&#39;, &#39;bill_cycle&#39;: &#39;int&#39;}.</span>
+<span class="sd">       - concise_status_names (dict): A dictionary mapping long status names to shorter abbreviations for concise representation.</span>
+<span class="sd">       - cols_to_keep (list): A list of column names to keep in the processed data.</span>
+<span class="sd">       - MSISDN_activation_date_threshold (float): The threshold for the activation date of MSISDNs (0.01 represents 1%).</span>
+<span class="sd">       - MSISDN_multi_eod_threshold (float): The threshold for multiple end-of-day events for MSISDNs (0.01 represents 1%).</span>
+<span class="sd">       - MSISDN_multi_eod_tbd_threshold (float): The threshold for multiple end-of-day TBD events for MSISDNs (0.01 represents 1%).</span>
+<span class="sd">       - MSISDN_after_status_threshold (float): The threshold for the occurrence of events after a specific status (0.01 represents 1%).</span>
+<span class="sd">       - MSISDN_starting_SUSP_S01_threshold (float): The threshold for starting SUSP events with S01 status (0.05 represents 5%).</span>
+<span class="sd">       - MSISDN_starting_SUSP_S03_threshold (float): The threshold for starting SUSP events with S03 status (0.05 represents 5%).</span>
+<span class="sd">       - grp_cols (list): A list of column names to group data for processing.</span>
+<span class="sd">       - label_status (str): The label status used for the MSISDN base data.</span>
+<span class="sd">       - begin_date (str): The start date for data processing (in &#39;yyyy-mm-dd&#39; format).</span>
+<span class="sd">       - end_date (str): The end date for data processing (in &#39;yyyy-mm-dd&#39; format).</span>
+<span class="sd">       - max_days_SUSP_S01 (int): The maximum number of days for SUSP S01 status.</span>
+<span class="sd">       - output_path (str): The path on GCS to store the processed data in Parquet format.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+
+    <span class="n">path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-raw-data/msisdn_base/20230510.csv&#39;</span>
+    <span class="n">path_to_save</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-use-cases-repo-code-refactor-ahmad-data/msisdn_base&#39;</span>
+    <span class="n">allowed_nans</span> <span class="o">=</span> <span class="mf">0.001</span>
+    <span class="n">dtypes</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;msisdn&#39;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">,</span>
+              <span class="s1">&#39;bill_cycle&#39;</span><span class="p">:</span> <span class="s2">&quot;int&quot;</span><span class="p">}</span>
+    <span class="n">concise_status_names</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;SUSPENSION&#39;</span><span class="p">:</span> <span class="s1">&#39;SUSP&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;REHABILITATION&#39;</span><span class="p">:</span> <span class="s1">&#39;REHAB&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;DEACTIVATION&#39;</span><span class="p">:</span> <span class="s1">&#39;DEACTIV&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;RÃ©siliation&#39;</span><span class="p">:</span> <span class="s1">&#39;RESIL&#39;</span><span class="p">,</span>
+                            <span class="s1">&#39;ACTIVATION&#39;</span><span class="p">:</span> <span class="s1">&#39;ACTIV&#39;</span>
+                            <span class="p">}</span>
+    <span class="n">cols_to_keep</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;msisdn&#39;</span><span class="p">,</span> <span class="s1">&#39;date&#39;</span><span class="p">,</span> <span class="s1">&#39;status_new&#39;</span><span class="p">,</span> <span class="s1">&#39;date_ACTIV&#39;</span><span class="p">,</span> <span class="s1">&#39;bill_cycle&#39;</span><span class="p">,</span><span class="s1">&#39;co_id&#39;</span><span class="p">]</span>
+    <span class="n">MSISDN_activation_date_threshold</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">MSISDN_multi_eod_threshold</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">MSISDN_multi_eod_tbd_threshold</span> <span class="o">=</span> <span class="mf">0.01</span>
+    <span class="n">MSISDN_after_status_threshold</span> <span class="o">=</span>  <span class="mf">0.01</span>
+    <span class="n">MSISDN_starting_SUSP_S01_threshold</span> <span class="o">=</span> <span class="mf">0.05</span>
+    <span class="n">MSISDN_starting_SUSP_S03_threshold</span> <span class="o">=</span> <span class="mf">0.05</span>
+    <span class="n">grp_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;msisdn&quot;</span><span class="p">,</span> <span class="s2">&quot;date&quot;</span><span class="p">,</span> <span class="s2">&quot;date_ACTIV&quot;</span><span class="p">,</span> <span class="s2">&quot;bill_cycle&quot;</span><span class="p">,</span><span class="s1">&#39;acquisition_channel&#39;</span><span class="p">]</span>
+    <span class="n">label_status</span> <span class="o">=</span> <span class="s1">&#39;RESIL&#39;</span>
+    <span class="n">begin_date</span> <span class="o">=</span> <span class="s1">&#39;2022-06-01&#39;</span>
+    <span class="n">end_date</span> <span class="o">=</span> <span class="s1">&#39;2023-06-28&#39;</span>
+    <span class="n">max_days_SUSP_S01</span> <span class="o">=</span> <span class="mi">78</span>
+    <span class="n">output_path</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-use-cases-repo-code-refactor-ahmad/df.paruqet&#39;</span></div>
+
+
+
+<div class="viewcode-block" id="SC_conf"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.SC_conf">[docs]</a><span class="k">class</span> <span class="nc">SC_conf</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the SC (Service Class) configuration.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - sc_merge_MSISDN (str): The column name to be used as the key for merging SC data by MSISDN.</span>
+<span class="sd">       - sc_merge_DATE (str): The column name to be used as the key for merging SC data by date.</span>
+<span class="sd">       - input_paths_sc_change_ini (list): A list of paths on Google Cloud Storage (GCS) containing SC change data files.</span>
+<span class="sd">       - input_path_sc_complement_ini (str): The path on GCS to the SC complement data file.</span>
+<span class="sd">       - offer_dict_path (str): The path on GCS to the OMA (Open Mobile Alliance) SC dictionary.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - `sc_merge_MSISDN` and `sc_merge_DATE` specify the columns to use for merging SC data during processing.</span>
+<span class="sd">        - The `input_paths_sc_change_ini` attribute contains a list of paths to different SC change data files on GCS.</span>
+<span class="sd">        - `input_path_sc_complement_ini` specifies the path to the SC complement data file on GCS.</span>
+<span class="sd">        - `offer_dict_path` is the path to the SC dictionary file on GCS.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    
+    <span class="n">sc_merge_MSISDN</span> <span class="o">=</span> <span class="s1">&#39;msisdn&#39;</span>
+    <span class="n">sc_merge_DATE</span> <span class="o">=</span> <span class="s1">&#39;date&#39;</span>
+    <span class="n">input_paths_sc_change_ini</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;gs://mor-datasqaud/data/sc_charge_20220726.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://mor-datasqaud/data/sc_charge_20220725.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://mor-datasqaud/data/sc_change_20220915.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20220915_20221002.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221003_20221022.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221023_20221108.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221109_20221121.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221122_20221208.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221209_20221222.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20221223_20230108.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230109_20230122.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230123_20230208.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230209_20230215.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230216_20230222.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230223_20230301.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230302_20230308.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230309_20230315.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230309_20230323.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230322_20230329.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230330_20230405.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230406_20230412.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230413_20230420.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230420_20230426.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230427_20230503.csv&#39;</span><span class="p">,</span>
+                                 <span class="s1">&#39;gs://nba-nbo-raw-data/sc_change/20230504_20230510.csv&#39;</span>
+                                 <span class="p">]</span>
+    <span class="n">input_path_sc_complement_ini</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-raw-data/sc_complement/20230510.csv&#39;</span>
+    <span class="n">offer_dict_path</span> <span class="o">=</span> <span class="s1">&#39;gs://sc_dict/OMA_sc_dict_v2.csv&#39;</span></div>
+
+<div class="viewcode-block" id="AdmConf"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.AdmConf">[docs]</a><span class="k">class</span> <span class="nc">AdmConf</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the ADM (Access Device Management) configuration.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - path (str): The base path on Google Cloud Storage (GCS) for raw data storage.</span>
+<span class="sd">       - tac_dict_path (str): The path on GCS to the ADM data dictionary stored in Parquet format.</span>
+<span class="sd">       - adm_dates (list): A list of dates representing specific ADM data dates.</span>
+<span class="sd">       - path_to_save (str): The path on GCS to save the processed ADM data.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - The `tac_dict_path` attribute points to the location of the ADM data dictionary stored in Parquet format.</span>
+<span class="sd">        - The `adm_dates` attribute contains a list of specific dates corresponding to ADM data.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">path</span> <span class="o">=</span> <span class="s2">&quot;gs://nba-nbo-raw-data&quot;</span>
+    <span class="n">tac_dict_path</span> <span class="o">=</span> <span class="s2">&quot;gs://adm-features-test/admData1.parquet/&quot;</span>
+    <span class="n">adm_dates</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;2022-10-02&#39;</span><span class="p">,</span> <span class="s1">&#39;2022-10-22&#39;</span><span class="p">,</span> <span class="s1">&#39;2022-11-08&#39;</span><span class="p">,</span> <span class="s1">&#39;2022-11-21&#39;</span><span class="p">,</span> <span class="s1">&#39;2022-12-08&#39;</span><span class="p">,</span> <span class="s1">&#39;2022-12-22&#39;</span><span class="p">,</span> <span class="s1">&#39;2023-01-08&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;2023-01-22&#39;</span><span class="p">]</span>
+    <span class="n">path_to_save</span> <span class="o">=</span> <span class="s1">&#39;gs://nba-nbo-use-cases-repo-code-refactor-ahmad-data/adm&#39;</span></div>
+
+
+<div class="viewcode-block" id="FeatureExtraction"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.FeatureExtraction">[docs]</a><span class="k">class</span> <span class="nc">FeatureExtraction</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the configuration for feature extraction.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - col_MSISDN (str): The column name representing the MSISDN (Mobile Subscriber Integrated Services Digital Network Number).</span>
+<span class="sd">       - col_DATE (str): The column name representing the date.</span>
+<span class="sd">       - temp_start_streak (str): Temporary column name representing the start of a streak.</span>
+<span class="sd">       - temp_streak_id (str): Temporary column name representing the streak ID.</span>
+<span class="sd">       - temp_streak_counter (str): Temporary column name representing the streak counter.</span>
+<span class="sd">       - temp_streak_counter_0 (str): Temporary column name representing the streak counter with value 0.</span>
+<span class="sd">       - cols_to_drop_by_table (dict): A dictionary containing lists of column names to drop for each table during feature extraction.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - The `cols_to_drop_by_table` attribute specifies the columns to drop for each table during feature extraction.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">col_MSISDN</span> <span class="o">=</span> <span class="s1">&#39;msisdn&#39;</span>
+    <span class="n">col_DATE</span> <span class="o">=</span> <span class="s1">&#39;date&#39;</span>
+    <span class="n">temp_start_streak</span> <span class="o">=</span> <span class="s2">&quot;temp_start_streak&quot;</span>
+    <span class="n">temp_streak_id</span> <span class="o">=</span> <span class="s2">&quot;temp_streak_id&quot;</span>
+    <span class="n">temp_streak_counter</span> <span class="o">=</span> <span class="s2">&quot;temp_streak_counter&quot;</span>
+    <span class="n">temp_streak_counter_0</span> <span class="o">=</span> <span class="s2">&quot;temp_streak_counter_0&quot;</span>
+    <span class="n">cols_to_drop_training</span> <span class="o">=</span>  <span class="p">[</span><span class="s1">&#39;streak_counter&#39;</span><span class="p">]</span></div>
+
+
+<span class="c1"># TODO check if all new feature has been taken in consideration</span>
+<div class="viewcode-block" id="PostProcessing"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.PostProcessing">[docs]</a><span class="k">class</span> <span class="nc">PostProcessing</span> <span class="p">:</span>
+
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the configuration for post-processing after feature extraction.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - date (str): The column name representing the date.</span>
+<span class="sd">       - activ_date (str): The column name representing the activation date.</span>
+<span class="sd">       - cols_to_fillna_0 (list): A list of column names for which NaN values will be filled with 0.</span>
+<span class="sd">       - cols_to_fillna_1 (list): A list of column names for which NaN values will be filled with 1.</span>
+<span class="sd">       - cols_to_fillna_90 (list): A list of column names for which NaN values will be filled with 90.</span>
+<span class="sd">       - cols_to_fillna_60 (list): A list of column names for which NaN values will be filled with 60.</span>
+<span class="sd">       - cols_to_fillna_30 (list): A list of column names for which NaN values will be filled with 30.</span>
+<span class="sd">       - days_no_traffic_cols (list of tuples): A list of tuples containing column names and their corresponding days to fill NaN values.</span>
+<span class="sd">       - max_days_no_traffic_cols (list of tuples): A list of tuples containing column names and their corresponding maximum days to fill NaN values.</span>
+
+<span class="sd">    Note:</span>
+<span class="sd">        - The attributes `cols_to_fillna_0`, `cols_to_fillna_1`, `cols_to_fillna_90`, and `cols_to_fillna_60`</span>
+<span class="sd">          specify the columns for which specific NaN value replacement will be performed.</span>
+<span class="sd">        - The attributes `days_no_traffic_cols` and `max_days_no_traffic_cols` contain column names and their respective days to fill NaN values based on certain conditions.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="n">date</span> <span class="o">=</span> <span class="s2">&quot;date&quot;</span>
+    <span class="n">activ_date</span> <span class="o">=</span> <span class="s2">&quot;ACTIV_date&quot;</span>
+    <span class="n">cols_to_fillna_0</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_OUT_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_OUT_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_OUT_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_OUT_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_OUT_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_OUT_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_VOICE_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DUR_TRAFFIC_VOICE_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_VOICE_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_vs_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_vs_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_VOICE_OUT_vs_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_COUNT_TRAFFIC_VOICE_OUT_vs_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_COUNT_TRAFFIC_VOICE_OUT_vs_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_vs_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_vs_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DUR_TRAFFIC_VOICE_OUT_vs_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_DUR_TRAFFIC_VOICE_OUT_vs_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_DUR_TRAFFIC_VOICE_OUT_vs_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_OUT_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_OUT_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_OUT_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_OUT_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_COUNT_TRAFFIC_SMS_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_SMS_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_vs_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_vs_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_TRAFFIC_SMS_OUT_vs_IN_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_COUNT_TRAFFIC_SMS_OUT_vs_IN_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_AVG_COUNT_TRAFFIC_SMS_OUT_vs_IN_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_TRAFFIC_DATA_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_TRAFFIC_DATA_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_TRAFFIC_DATA_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_TRAFFIC_DATA_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_TRAFFIC_DATA_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_DATA_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_DAYS_NO_TRAFFIC_DATA_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_REFILL_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_REFILL_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_COUNT_REFILL_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_REFILL_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_REFILL_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_REFILL_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_REFILL_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_VOLUME_REFILL_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_REFILL_M-2_vs_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;EVOL_VOLUME_REFILL_M-1_vs_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_SC_CHANGE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_SC_CHANGE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_SC_CHANGE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_VOICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_VOICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_DATA_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_DATA_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_DATA_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_DATA_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_DATA_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_DATA_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_PRICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_PRICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_UPGRADE_PRICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_PRICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_PRICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;COUNT_DOWNGRADE_PRICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_VOICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_DATA_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_DATA_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_DATA_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_PRICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_PRICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_PRICE_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_VOICE_LATEST_SC_CHANGE_3M&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_DATA_LATEST_SC_CHANGE_3M&#39;</span><span class="p">,</span> <span class="s1">&#39;DELTA_PRICE_LATEST_SC_CHANGE_3M&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;count_cgi_change_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;count_lac_change_M-3&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;count_sac_change_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;count_cgi_change_M-2&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;count_cgi_change_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;count_lac_change_M-2&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;count_lac_change_M-1&#39;</span><span class="p">,</span> <span class="s1">&#39;count_sac_change_M-2&#39;</span><span class="p">,</span>
+                        <span class="s1">&#39;count_sac_change_M-1&#39;</span>
+                        <span class="p">]</span>
+
+    <span class="n">cols_to_fillna_1</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_OUT_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_OUT_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_OUT_M-1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_IN_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_IN_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_IN_M-1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_M-3&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_M-2&#39;</span><span class="p">,</span> <span class="s1">&#39;AVG_DAYS_NO_TRAFFIC_VOICE_M-1&#39;</span><span class="p">,</span>
+        <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_OUT_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_OUT_M-2&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_OUT_M-1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_IN_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_IN_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_IN_M-3&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_M-2&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_SMS_M-1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_DATA_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_DATA_M-2&quot;</span><span class="p">,</span> <span class="s2">&quot;AVG_DAYS_NO_TRAFFIC_DATA_M-1&quot;</span>
+    <span class="p">]</span>
+    <span class="n">cols_to_fillna_90</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">cols_to_fillna_60</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="n">cols_to_fillna_30</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;COUNT_STABLE_VOICE_M-1&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_DATA_M-1&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_PRICE_M-1&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;COUNT_STABLE_VOICE_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_DATA_M-3&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_PRICE_M-3&quot;</span><span class="p">,</span>
+                         <span class="s2">&quot;COUNT_STABLE_VOICE_M-2&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_DATA_M-2&quot;</span><span class="p">,</span> <span class="s2">&quot;COUNT_STABLE_PRICE_M-2&quot;</span><span class="p">]</span>
+
+    <span class="n">days_no_traffic_cols</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-3&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">),(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-2&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-3&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-2&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">),(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-3&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">),(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-2&quot;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-1&quot;</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-3&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-2&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">)</span> <span class="p">,</span> <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-1&#39;</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-3&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-2&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">)</span> <span class="p">,</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-1&#39;</span><span class="p">,</span><span class="mi">0</span><span class="p">),(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-3&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">)</span> <span class="p">,</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-2&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">),(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-1&#39;</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-3&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">60</span><span class="p">)</span> <span class="p">,</span> <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-2&#39;</span><span class="p">,</span><span class="o">-</span><span class="mi">30</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-1&#39;</span><span class="p">,</span><span class="mi">0</span><span class="p">)</span>
+    <span class="p">]</span>
+    
+    <span class="n">max_days_no_traffic_cols</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-2&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-1&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_OUT_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-2&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-1&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_IN_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-2&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-1&quot;</span><span class="p">,</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_VOICE_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-2&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-1&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_OUT_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-2&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-1&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_IN_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-2&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-1&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_SMS_M-2&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-2&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-3&quot;</span><span class="p">),</span>
+                    <span class="p">(</span><span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-1&quot;</span> <span class="p">,</span> <span class="s2">&quot;MAX_CONSEC_DAYS_NO_TRAFFIC_DATA_M-2&quot;</span><span class="p">)]</span>
+    
+    <span class="n">cols_to_cast</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;MOST_USED_lac_M-3&#39;</span><span class="p">,</span><span class="s1">&#39;MOST_USED_lac_M-2&#39;</span><span class="p">,</span><span class="s1">&#39;MOST_USED_lac_M-1&#39;</span><span class="p">,</span><span class="s1">&#39;MOST_USED_sac_M-3&#39;</span><span class="p">,</span><span class="s1">&#39;MOST_USED_sac_M-2&#39;</span><span class="p">,</span><span class="s1">&#39;MOST_USED_sac_M-1&#39;</span><span class="p">]</span></div>
+<span class="c1"># TODO all harcoded variable here should be in the entity concerned </span>
+<div class="viewcode-block" id="LabelAttributes"><a class="viewcode-back" href="../../Common%20Module.html#common.hardcoded.LabelAttributes">[docs]</a><span class="k">class</span> <span class="nc">LabelAttributes</span><span class="p">:</span>
+    <span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Class representing the configuration for label attributes.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">       - label_susp_s03 (str): The column name representing the label for susp_s03.</span>
+<span class="sd">       - temp_is_active (str): A temporary column name representing the active status.</span>
+<span class="sd">       - temp_days_till_next_bill_date (str): A temporary column name representing days until the next bill date.</span>
+<span class="sd">       - temp_days_till_next_susp_s03_from_next_bill_active (str): A temporary column name representing days until the next susp_s03 from the next bill active.</span>
+<span class="sd">       - temp_days_till_next_susp_s03_from_prev_bill_active (str): A temporary column name representing days until the next susp_s03 from the previous bill active.</span>
+<span class="sd">       - table_name (str): The name of the training set table.</span>
+<span class="sd">       - msisdn_sups_s03_less_79 (str): The column name representing MSISDN_SUSP_S03_less_79.</span>
+<span class="sd">       - days_from_campaign (int): The number of days from the campaign.</span>
+<span class="sd">       - latency (int): The latency value.</span>
+<span class="sd">       - days_till_next_bill_date (int): The number of days until the next bill date.</span>
+<span class="sd">       - min_days_till_S03 (int): The minimum number of days until S03.</span>
+<span class="sd">       - max_days_till_S03 (int): The maximum number of days until S03.</span>
+<span class="sd">       - days_to_drop_beginning (int): The number of days to drop from the beginning (features look into up to 3 months in the past).</span>
+<span class="sd">       - days_to_drop_end (int): The number of days to drop from the end (days_till_next_bill_date + max_days_till_S03).</span>
+<span class="sd">       - year (str): The column name representing the year.</span>
+<span class="sd">       - month (str): The column name representing the month.</span>
+<span class="sd">       - bill (str): The column name representing the bill.</span>
+<span class="sd">       - temp_year_prev (str): A temporary column name representing the previous year.</span>
+<span class="sd">       - temp_month_prev (str): A temporary column name representing the previous month.</span>
+<span class="sd">       - temp_year_next (str): A temporary column name representing the next year.</span>
+<span class="sd">       - temp_month_next (str): A temporary column name representing the next month.</span>
+<span class="sd">       - cols_next_bill_1 (list): A list of column names representing next bill attributes (year, month, bill).</span>
+<span class="sd">       - cols_next_bill_2 (list): A list of column names representing previous bill attributes (temp_year_prev, temp_month_prev, bill).</span>
+<span class="sd">       - cols_next_bill_3 (list): A list of column names representing next bill attributes (temp_year_next, temp_month_next, bill).</span>
+<span class="sd">       - date (str): The column name representing the date.</span>
+<span class="sd">       - day (str): The column name representing the day.</span>
+<span class="sd">       - temp_date_prev (str): A temporary column name representing the previous date.</span>
+<span class="sd">       - temp_date_next (str): A temporary column name representing the next date.</span>
+<span class="sd">       - temp_prev_bill_date (str): A temporary column name representing the previous bill date.</span>
+<span class="sd">       - temp_next_bill_date (str): A temporary column name representing the next bill date.</span>
+<span class="sd">       - temp_is_susp_s03 (str): A temporary column name representing the suspension status for S03.</span>
+<span class="sd">       - temp_is_resil (str): A temporary column name representing the resilience status.</span>
+<span class="sd">       - status (str): The column name representing the status.</span>
+<span class="sd">       - susp_s03 (str): The value for the SUSP_S03 status.</span>
+<span class="sd">       - resil (str): The value for the RESIL status.</span>
+<span class="sd">       - streak_counter (str): The column name representing the streak counter.</span>
+<span class="sd">       - status_vals (list): A list of possible status values (ACTIV, REHAB_S01, REHAB_S03).</span>
+<span class="sd">       - temp_date_susp_s03 (str): A temporary column name representing the date for susp_s03.</span>
+<span class="sd">       - temp_next_susp_s03_date (str): A temporary column name representing the next susp_s03 date.</span>
+<span class="sd">       - tenure (str): The column name representing the tenure.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">label_susp_s03</span> <span class="o">=</span> <span class="s2">&quot;LABEL_SUSP_S03&quot;</span>
+    <span class="n">temp_is_active</span> <span class="o">=</span> <span class="s2">&quot;temp_IS_ACTIVE&quot;</span>
+    <span class="n">temp_days_till_next_bill_date</span> <span class="o">=</span> <span class="s2">&quot;temp_DAYS_TILL_NEXT_BILL_DATE&quot;</span>
+    <span class="n">temp_days_till_next_susp_s03_from_next_bill_active</span> <span class="o">=</span> <span class="s2">&quot;temp_DAYS_TILL_NEXT_SUSP_S03_FROM_NEXT_BILL_ACTIVE&quot;</span>
+    <span class="n">temp_days_till_next_susp_s03_from_prev_bill_active</span> <span class="o">=</span> <span class="s2">&quot;temp_DAYS_TILL_NEXT_SUSP_S03_FROM_PREV_BILL_ACTIVE&quot;</span>
+    <span class="n">table_name</span><span class="o">=</span><span class="s2">&quot;training_set&quot;</span>
+    <span class="n">msisdn_sups_s03_less_79</span> <span class="o">=</span> <span class="s2">&quot;MSISDN_SUSP_S03_less_79&quot;</span>
+    <span class="n">days_from_campaign</span><span class="o">=</span> <span class="mi">13</span>
+    <span class="n">latency</span><span class="o">=</span> <span class="mi">6</span>
+
+    <span class="n">days_till_next_bill_date</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">min_days_till_S03</span> <span class="o">=</span> <span class="mi">79</span>
+    <span class="n">max_days_till_S03</span> <span class="o">=</span> <span class="mi">88</span>
+    <span class="n">days_to_drop_beginning</span> <span class="o">=</span> <span class="mi">90</span> <span class="c1"># features look into up to 3 months in the past</span>
+    <span class="n">days_to_drop_end</span> <span class="o">=</span> <span class="n">days_till_next_bill_date</span> <span class="o">+</span> <span class="n">max_days_till_S03</span>
+
+    <span class="n">year</span><span class="o">=</span><span class="s2">&quot;year&quot;</span>
+    <span class="n">month</span><span class="o">=</span><span class="s2">&quot;month&quot;</span>
+    <span class="n">bill</span><span class="o">=</span><span class="s2">&quot;bill&quot;</span>
+    <span class="n">temp_year_prev</span><span class="o">=</span><span class="s2">&quot;temp_year_prev&quot;</span>
+    <span class="n">temp_month_prev</span><span class="o">=</span><span class="s2">&quot;temp_month_prev&quot;</span>
+    <span class="n">temp_year_next</span><span class="o">=</span><span class="s2">&quot;temp_year_next&quot;</span>
+    <span class="n">temp_month_next</span><span class="o">=</span><span class="s2">&quot;temp_month_next&quot;</span>
+    <span class="n">cols_next_bill_1</span> <span class="o">=</span> <span class="p">[</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">bill</span><span class="p">]</span>
+    <span class="n">cols_next_bill_2</span> <span class="o">=</span> <span class="p">[</span><span class="n">temp_year_prev</span><span class="p">,</span> <span class="n">temp_month_prev</span><span class="p">,</span> <span class="n">bill</span><span class="p">]</span>
+    <span class="n">cols_next_bill_3</span> <span class="o">=</span> <span class="p">[</span><span class="n">temp_year_next</span><span class="p">,</span> <span class="n">temp_month_next</span><span class="p">,</span> <span class="n">bill</span><span class="p">]</span>
+    <span class="n">date</span><span class="o">=</span><span class="s2">&quot;date&quot;</span>
+    <span class="n">day</span><span class="o">=</span><span class="s2">&quot;day&quot;</span>
+    <span class="n">temp_date_prev</span><span class="o">=</span><span class="s2">&quot;temp_date_prev&quot;</span>
+    <span class="n">temp_date_next</span><span class="o">=</span><span class="s2">&quot;temp_date_next&quot;</span>
+    <span class="n">temp_prev_bill_date</span><span class="o">=</span><span class="s2">&quot;temp_PREV_BILL_DATE&quot;</span>
+    <span class="n">temp_next_bill_date</span><span class="o">=</span><span class="s2">&quot;temp_NEXT_BILL_DATE&quot;</span>
+    <span class="n">temp_is_susp_s03</span><span class="o">=</span><span class="s2">&quot;temp_IS_SUSP_S03&quot;</span>
+    <span class="n">temp_is_resil</span> <span class="o">=</span> <span class="s2">&quot;temp_IS_RESIL&quot;</span>
+    <span class="n">status</span><span class="o">=</span><span class="s2">&quot;status&quot;</span>
+    <span class="n">susp_s03</span><span class="o">=</span><span class="s2">&quot;SUSP_S03&quot;</span>
+    <span class="n">resil</span> <span class="o">=</span> <span class="s2">&quot;RESIL&quot;</span>
+    <span class="n">streak_counter</span><span class="o">=</span><span class="s2">&quot;streak_counter&quot;</span>
+    <span class="n">status_vals</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ACTIV&quot;</span><span class="p">,</span> <span class="s2">&quot;REHAB_S01&quot;</span><span class="p">,</span> <span class="s2">&quot;REHAB_S03&quot;</span><span class="p">]</span>
+    <span class="n">temp_date_susp_s03</span><span class="o">=</span><span class="s2">&quot;temp_DATE_SUSP_S03&quot;</span>
+    <span class="n">temp_next_susp_s03_date</span><span class="o">=</span><span class="s2">&quot;temp_NEXT_SUSP_S03_DATE&quot;</span>
+    <span class="n">tenure</span><span class="o">=</span><span class="s2">&quot;TENURE&quot;</span></div>
+
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2023, MEA DATA SQUAD
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
+    <script src="../../_static/jquery.js"></script>
+    <script src="../../_static/underscore.js"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
+    <script src="../../_static/doctools.js"></script>
+    <script src="../../_static/scripts/furo.js"></script>
+    <script src="../../_static/js/hoverxref.js"></script>
+    <script src="../../_static/js/tooltipster.bundle.min.js"></script>
+    <script src="../../_static/js/micromodal.min.js"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>
